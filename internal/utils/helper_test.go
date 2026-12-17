@@ -25,12 +25,12 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+	"github.com/thurgauerkb/cascader/test/fakeclient"
 	appsv1 "k8s.io/api/apps/v1"
 	corev1 "k8s.io/api/core/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime"
 	"sigs.k8s.io/controller-runtime/pkg/client"
-	"sigs.k8s.io/controller-runtime/pkg/client/fake"
 )
 
 const lastObservedRestartKey string = "cascader.tkb.ch/last-observed-restart"
@@ -293,7 +293,7 @@ func TestPatchPodTemplateAnnotation(t *testing.T) {
 			},
 		}
 
-		cl := fake.NewClientBuilder().WithScheme(scheme).WithObjects(dep).Build()
+		cl := fakeclient.New(scheme, dep)
 
 		err := PatchPodTemplateAnnotation(ctx, cl, dep, &dep.Spec.Template, lastObservedRestartKey, now)
 		assert.NoError(t, err, "expected no error when patching")
@@ -317,7 +317,7 @@ func TestPatchPodTemplateAnnotation(t *testing.T) {
 			},
 		}
 
-		cl := fake.NewClientBuilder().WithScheme(scheme).Build()
+		cl := fakeclient.New(scheme)
 
 		err := PatchPodTemplateAnnotation(ctx, cl, invalid, &corev1.PodTemplateSpec{}, lastObservedRestartKey, now)
 
@@ -355,7 +355,7 @@ func TestPatchWorkloadAnnotation(t *testing.T) {
 			},
 		}
 
-		cl := fake.NewClientBuilder().WithScheme(scheme).WithObjects(dep).Build()
+		cl := fakeclient.New(scheme, dep)
 
 		err := PatchWorkloadAnnotation(ctx, cl, dep, lastObservedRestartKey, now)
 		assert.NoError(t, err, "expected no error when patching")
@@ -379,7 +379,7 @@ func TestPatchWorkloadAnnotation(t *testing.T) {
 			},
 		}
 
-		cl := fake.NewClientBuilder().WithScheme(scheme).Build()
+		cl := fakeclient.New(scheme)
 
 		err := PatchWorkloadAnnotation(ctx, cl, invalid, lastObservedRestartKey, now)
 
@@ -419,7 +419,7 @@ func TestDeleteWorkloadAnnotation(t *testing.T) {
 			},
 		}
 
-		cl := fake.NewClientBuilder().WithScheme(scheme).WithObjects(dep).Build()
+		cl := fakeclient.New(scheme, dep)
 
 		err := DeleteWorkloadAnnotation(ctx, cl, dep, lastObservedRestartKey)
 		assert.NoError(t, err, "expected no error when deleting annotation")
@@ -455,7 +455,7 @@ func TestDeleteWorkloadAnnotation(t *testing.T) {
 			},
 		}
 
-		cl := fake.NewClientBuilder().WithScheme(scheme).WithObjects(dep).Build()
+		cl := fakeclient.New(scheme, dep)
 
 		err := DeleteWorkloadAnnotation(ctx, cl, dep, lastObservedRestartKey)
 		assert.NoError(t, err, "expected no error when deleting annotation")
@@ -494,7 +494,7 @@ func TestDeleteWorkloadAnnotation(t *testing.T) {
 			},
 		}
 
-		cl := fake.NewClientBuilder().WithScheme(scheme).WithObjects(dep).Build()
+		cl := fakeclient.New(scheme, dep)
 
 		err := DeleteWorkloadAnnotation(ctx, cl, dep, lastObservedRestartKey)
 		assert.NoError(t, err, "expected no error when deleting annotation")
@@ -535,7 +535,7 @@ func TestDeleteWorkloadAnnotation(t *testing.T) {
 			},
 		}
 
-		baseClient := fake.NewClientBuilder().WithScheme(scheme).WithObjects(dep).Build()
+		baseClient := fakeclient.New(scheme, dep)
 		mockClient := &testutils.MockClientWithError{
 			Client: baseClient,
 			PatchErrorFor: testutils.NamedError{

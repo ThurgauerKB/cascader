@@ -25,12 +25,12 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+	"github.com/thurgauerkb/cascader/test/fakeclient"
 	appsv1 "k8s.io/api/apps/v1"
 	corev1 "k8s.io/api/core/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime"
 	"sigs.k8s.io/controller-runtime/pkg/client"
-	"sigs.k8s.io/controller-runtime/pkg/client/fake"
 )
 
 func TestDeploymentTarget_Methods(t *testing.T) {
@@ -95,10 +95,7 @@ func TestDeploymentTarget_Reload(t *testing.T) {
 	}
 
 	t.Run("Get Error", func(t *testing.T) {
-		baseClient := fake.NewClientBuilder().
-			WithScheme(scheme).
-			WithObjects(deployment).
-			Build()
+		baseClient := fakeclient.New(scheme, deployment)
 
 		mockClient := &testutils.MockClientWithError{
 			Client: baseClient,
@@ -123,10 +120,7 @@ func TestDeploymentTarget_Reload(t *testing.T) {
 	t.Run("Successful Reload", func(t *testing.T) {
 		t.Parallel()
 
-		fakeClient := fake.NewClientBuilder().
-			WithScheme(scheme).
-			WithObjects(deployment).
-			Build()
+		fakeClient := fakeclient.New(scheme, deployment)
 
 		target := NewDeployment(
 			"default",
@@ -147,10 +141,7 @@ func TestDeploymentTarget_Reload(t *testing.T) {
 	t.Run("Patch Error", func(t *testing.T) {
 		t.Parallel()
 
-		baseClient := fake.NewClientBuilder().
-			WithScheme(scheme).
-			WithObjects(deployment).
-			Build()
+		baseClient := fakeclient.New(scheme, deployment)
 
 		mockClient := &testutils.MockClientWithError{
 			Client: baseClient,

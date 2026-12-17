@@ -24,10 +24,10 @@ import (
 	"github.com/thurgauerkb/cascader/internal/targets"
 
 	"github.com/stretchr/testify/assert"
+	"github.com/thurgauerkb/cascader/test/fakeclient"
 	appsv1 "k8s.io/api/apps/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime"
-	"sigs.k8s.io/controller-runtime/pkg/client/fake"
 )
 
 func TestCheckCycle(t *testing.T) {
@@ -55,7 +55,7 @@ func TestCheckCycle(t *testing.T) {
 			},
 		}
 
-		fakeClient := fake.NewClientBuilder().WithScheme(scheme).WithRuntimeObjects(depA, depB).Build()
+		fakeClient := fakeclient.New(scheme, depA, depB)
 
 		annotationsKindMap := kinds.AnnotationKindMap{
 			"cascader.tkb.ch/deployment": kinds.DeploymentKind,
@@ -88,7 +88,7 @@ func TestCheckCycle(t *testing.T) {
 			},
 		}
 
-		fakeClient := fake.NewClientBuilder().WithScheme(scheme).WithRuntimeObjects(dep).Build()
+		fakeClient := fakeclient.New(scheme, dep)
 
 		reconciler := &BaseReconciler{
 			KubeClient: fakeClient,
@@ -129,7 +129,7 @@ func TestCheckCycle(t *testing.T) {
 			},
 		}
 
-		fakeClient := fake.NewClientBuilder().WithScheme(scheme).WithRuntimeObjects(depA, depB).Build()
+		fakeClient := fakeclient.New(scheme, depA, depB)
 
 		reconciler := &BaseReconciler{
 			KubeClient: fakeClient,
@@ -171,7 +171,7 @@ func TestCheckCycle(t *testing.T) {
 			},
 		}
 
-		fakeClient := fake.NewClientBuilder().WithScheme(scheme).WithRuntimeObjects(depA, depB).Build()
+		fakeClient := fakeclient.New(scheme, depA, depB)
 
 		reconciler := &BaseReconciler{
 			KubeClient: fakeClient,
@@ -213,7 +213,7 @@ func TestCheckCycle(t *testing.T) {
 			},
 		}
 
-		fakeClient := fake.NewClientBuilder().WithScheme(scheme).WithRuntimeObjects(depA, depB).Build()
+		fakeClient := fakeclient.New(scheme, depA, depB)
 
 		reconciler := &BaseReconciler{
 			KubeClient: fakeClient,
@@ -243,7 +243,7 @@ func TestDetectCycle(t *testing.T) {
 		t.Parallel()
 
 		ctx := t.Context()
-		fakeClient := fake.NewClientBuilder().WithScheme(scheme).Build()
+		fakeClient := fakeclient.New(scheme)
 
 		target := targets.NewDeployment("test-namespace", "test-deployment", fakeClient)
 		depChain := []string{"root", target.ID()}
@@ -260,7 +260,7 @@ func TestDetectCycle(t *testing.T) {
 		t.Parallel()
 
 		ctx := t.Context()
-		fakeClient := fake.NewClientBuilder().WithScheme(scheme).Build()
+		fakeClient := fakeclient.New(scheme)
 
 		target := targets.NewDeployment("test-namespace", "test-deployment", fakeClient)
 		depChain := []string{"root"}
@@ -302,10 +302,7 @@ func TestDetectCycle(t *testing.T) {
 			},
 		}
 
-		fakeClient := fake.NewClientBuilder().
-			WithScheme(scheme).
-			WithObjects(depA, depB).
-			Build()
+		fakeClient := fakeclient.New(scheme, depA, depB)
 
 		target := targets.NewDeployment("test-ns", "test-dep", fakeClient)
 
@@ -359,10 +356,7 @@ func TestDetectCycle(t *testing.T) {
 			},
 		}
 
-		fakeClient := fake.NewClientBuilder().
-			WithScheme(scheme).
-			WithObjects(depA, depB).
-			Build()
+		fakeClient := fakeclient.New(scheme, depA, depB)
 
 		target := targets.NewDeployment("test-ns", "test-dep", fakeClient)
 
@@ -410,10 +404,7 @@ func TestDetectCycle(t *testing.T) {
 			},
 		}
 
-		fakeClient := fake.NewClientBuilder().
-			WithScheme(scheme).
-			WithObjects(depA, depB).
-			Build()
+		fakeClient := fakeclient.New(scheme, depA, depB)
 
 		target := targets.NewDeployment("test-ns", "test-dep", fakeClient)
 

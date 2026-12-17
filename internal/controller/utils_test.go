@@ -25,7 +25,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 
 	"github.com/stretchr/testify/assert"
-	"sigs.k8s.io/controller-runtime/pkg/client/fake"
+	"github.com/thurgauerkb/cascader/test/fakeclient"
 )
 
 func TestTargetIDs(t *testing.T) {
@@ -34,7 +34,7 @@ func TestTargetIDs(t *testing.T) {
 	t.Run("Extract IDs from multiple targets", func(t *testing.T) {
 		t.Parallel()
 
-		c := fake.NewClientBuilder().Build()
+		c := fakeclient.New(nil)
 
 		input := []targets.Target{
 			targets.NewDeployment("ns1", "dep1", c),

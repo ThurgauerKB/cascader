@@ -25,12 +25,12 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+	"github.com/thurgauerkb/cascader/test/fakeclient"
 	appsv1 "k8s.io/api/apps/v1"
 	corev1 "k8s.io/api/core/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime"
 	"sigs.k8s.io/controller-runtime/pkg/client"
-	"sigs.k8s.io/controller-runtime/pkg/client/fake"
 )
 
 func TestDaemonSetTarget_Methods(t *testing.T) {
@@ -97,10 +97,7 @@ func TestDaemonSetTarget_Reload(t *testing.T) {
 	t.Run("Get Error", func(t *testing.T) {
 		t.Parallel()
 
-		baseClient := fake.NewClientBuilder().
-			WithScheme(scheme).
-			WithObjects(daemonset).
-			Build()
+		baseClient := fakeclient.New(scheme, daemonset)
 
 		mockClient := &testutils.MockClientWithError{
 			Client: baseClient,
@@ -125,10 +122,7 @@ func TestDaemonSetTarget_Reload(t *testing.T) {
 	t.Run("Successful Reload", func(t *testing.T) {
 		t.Parallel()
 
-		fakeClient := fake.NewClientBuilder().
-			WithScheme(scheme).
-			WithObjects(daemonset).
-			Build()
+		fakeClient := fakeclient.New(scheme, daemonset)
 
 		target := NewDaemonSet(
 			"default",
@@ -149,10 +143,7 @@ func TestDaemonSetTarget_Reload(t *testing.T) {
 	t.Run("Patch Error", func(t *testing.T) {
 		t.Parallel()
 
-		baseClient := fake.NewClientBuilder().
-			WithScheme(scheme).
-			WithObjects(daemonset).
-			Build()
+		baseClient := fakeclient.New(scheme, daemonset)
 
 		mockClient := &testutils.MockClientWithError{
 			Client:        baseClient,

@@ -32,6 +32,7 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+	"github.com/thurgauerkb/cascader/test/fakeclient"
 	appsv1 "k8s.io/api/apps/v1"
 	corev1 "k8s.io/api/core/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
@@ -40,7 +41,6 @@ import (
 	"k8s.io/client-go/tools/events"
 	ctrl "sigs.k8s.io/controller-runtime"
 	"sigs.k8s.io/controller-runtime/pkg/client"
-	"sigs.k8s.io/controller-runtime/pkg/client/fake"
 	"sigs.k8s.io/controller-runtime/pkg/log/zap"
 )
 
@@ -54,7 +54,7 @@ const (
 
 // Helper function to create a fake BaseReconciler
 func createBaseReconciler(objects ...client.Object) *BaseReconciler {
-	fakeClient := fake.NewClientBuilder().WithObjects(objects...).Build()
+	fakeClient := fakeclient.New(nil, objects...)
 	promReg := prometheus.NewRegistry()
 	metricsReg := internalmetrics.NewRegistry(promReg)
 	return &BaseReconciler{
@@ -560,7 +560,7 @@ func TestBaseReconciler_ReconcileWorkload(t *testing.T) {
 			},
 		}
 
-		baseFakeClient := fake.NewClientBuilder().WithScheme(scheme).WithObjects(obj, targetObj, notfoundDeployment).Build()
+		baseFakeClient := fakeclient.New(scheme, obj, targetObj, notfoundDeployment)
 		fakeClient := &testutils.MockClientWithError{
 			Client:        baseFakeClient,
 			PatchErrorFor: testutils.NamedError{Name: "notfound-deployment", Namespace: "test-namespace"},
@@ -605,7 +605,7 @@ func TestBaseReconciler_ReconcileWorkload(t *testing.T) {
 			},
 		}
 
-		baseFakeClient := fake.NewClientBuilder().WithScheme(scheme).WithObjects(obj).Build()
+		baseFakeClient := fakeclient.New(scheme, obj)
 		fakeClient := &testutils.MockClientWithError{
 			Client:        baseFakeClient,
 			PatchErrorFor: testutils.NamedError{Name: "notfound-deployment", Namespace: "test-namespace"},
@@ -1020,7 +1020,7 @@ func TestTriggerReloads(t *testing.T) {
 			},
 		}
 
-		fakeClient := fake.NewClientBuilder().WithScheme(scheme).WithObjects(sts1, sts2).Build()
+		fakeClient := fakeclient.New(scheme, sts1, sts2)
 
 		target1 := targets.NewStatefulSet("default", "statefulset-1", fakeClient)
 		target2 := targets.NewStatefulSet("default", "statefulset-2", fakeClient)
@@ -1054,7 +1054,7 @@ func TestTriggerReloads(t *testing.T) {
 			},
 		}
 
-		fakeClient := fake.NewClientBuilder().WithScheme(scheme).WithObjects(sts).Build()
+		fakeClient := fakeclient.New(scheme, sts)
 
 		validTarget := targets.NewStatefulSet("default", "valid-statefulset", fakeClient)
 		invalidTarget := targets.NewStatefulSet("default", "nonexistent-statefulset", fakeClient)
@@ -1088,7 +1088,7 @@ func TestTriggerReloads(t *testing.T) {
 			},
 		}
 
-		fakeClient := fake.NewClientBuilder().WithScheme(scheme).Build()
+		fakeClient := fakeclient.New(scheme)
 
 		target1 := targets.NewStatefulSet("default", "nonexistent-1", fakeClient)
 		target2 := targets.NewStatefulSet("default", "nonexistent-2", fakeClient)

@@ -26,12 +26,12 @@ import (
 
 	"github.com/go-logr/logr"
 	"github.com/stretchr/testify/assert"
+	"github.com/thurgauerkb/cascader/test/fakeclient"
 	appsv1 "k8s.io/api/apps/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime"
 	"k8s.io/apimachinery/pkg/types"
 	ctrl "sigs.k8s.io/controller-runtime"
-	"sigs.k8s.io/controller-runtime/pkg/client/fake"
 	"sigs.k8s.io/controller-runtime/pkg/manager"
 )
 
@@ -43,7 +43,7 @@ func TestDeploymentReconciler_SetupWithManager(t *testing.T) {
 
 	reconciler := &DeploymentReconciler{
 		BaseReconciler: BaseReconciler{
-			KubeClient: fake.NewClientBuilder().WithScheme(mgr.GetScheme()).Build(),
+			KubeClient: fakeclient.New(mgr.GetScheme()),
 			AnnotationKindMap: kinds.AnnotationKindMap{
 				"cascader.tkb.ch/deployment": kinds.DeploymentKind,
 			},
@@ -63,7 +63,7 @@ func TestDeploymentReconciler_Reconcile(t *testing.T) {
 	t.Run("Deployment not found", func(t *testing.T) {
 		t.Parallel()
 
-		fakeClient := fake.NewClientBuilder().WithScheme(scheme).Build()
+		fakeClient := fakeclient.New(scheme)
 
 		promReg := prometheus.NewRegistry()
 		metricsReg := internalmetrics.NewRegistry(promReg)
@@ -88,7 +88,7 @@ func TestDeploymentReconciler_Reconcile(t *testing.T) {
 	t.Run("Error fetching Deployment", func(t *testing.T) {
 		t.Parallel()
 
-		fakeBaseClient := fake.NewClientBuilder().WithScheme(scheme).Build()
+		fakeBaseClient := fakeclient.New(scheme)
 		fakeClient := &testutils.MockClientWithError{
 			Client:      fakeBaseClient,
 			GetErrorFor: testutils.NamedError{Name: "error-deployment", Namespace: "test-namespace"},
@@ -130,7 +130,7 @@ func TestDeploymentReconciler_Reconcile(t *testing.T) {
 			},
 		}
 
-		fakeClient := fake.NewClientBuilder().WithScheme(scheme).WithObjects(deployment).Build()
+		fakeClient := fakeclient.New(scheme, deployment)
 
 		promReg := prometheus.NewRegistry()
 		metricsReg := internalmetrics.NewRegistry(promReg)
