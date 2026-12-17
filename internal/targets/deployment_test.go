@@ -81,10 +81,8 @@ func TestDeploymentTarget_Reload(t *testing.T) {
 
 	// Define a valid Deployment
 	deployment := &appsv1.Deployment{
-		ObjectMeta: metav1.ObjectMeta{
-			Name:      "test-deployment",
-			Namespace: "default",
-		},
+		Name:      "test-deployment",
+		Namespace: "default",
 		Spec: appsv1.DeploymentSpec{
 			Template: corev1.PodTemplateSpec{
 				ObjectMeta: metav1.ObjectMeta{

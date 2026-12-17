@@ -139,7 +139,7 @@ func GenerateID(obj client.Object) string {
 
 // DeleteNamespaceIfExists deletes the given namespace if it exists.
 func DeleteNamespaceIfExists(namespace string) {
-	ns := &corev1.Namespace{ObjectMeta: metav1.ObjectMeta{Name: namespace}}
+	ns := &corev1.Namespace{Name: namespace}
 	err := K8sClient.Delete(context.Background(), ns)
 	if err != nil && !kerrors.IsNotFound(err) {
 		Expect(err).ToNot(HaveOccurred(), "failed to delete namespace %q", namespace)

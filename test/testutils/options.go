@@ -94,10 +94,8 @@ func WithStartupProbe(delay int32) Option {
 			InitialDelaySeconds: delay,
 			PeriodSeconds:       5,
 			FailureThreshold:    2,
-			ProbeHandler: corev1.ProbeHandler{
-				Exec: &corev1.ExecAction{
-					Command: []string{"sh", "-c", "echo 'Ready'"},
-				},
+			Exec: &corev1.ExecAction{
+				Command: []string{"sh", "-c", "echo 'Ready'"},
 			},
 		}
 

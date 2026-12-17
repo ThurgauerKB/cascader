@@ -28,9 +28,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/thurgauerkb/cascader/test/fakeclient"
 	appsv1 "k8s.io/api/apps/v1"
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime"
-	"k8s.io/apimachinery/pkg/types"
 	ctrl "sigs.k8s.io/controller-runtime"
 	"sigs.k8s.io/controller-runtime/pkg/manager"
 )
@@ -42,11 +40,9 @@ func TestDeploymentReconciler_SetupWithManager(t *testing.T) {
 	assert.NoError(t, err, "Failed to create manager")
 
 	reconciler := &DeploymentReconciler{
-		BaseReconciler: BaseReconciler{
-			KubeClient: fakeclient.New(mgr.GetScheme()),
-			AnnotationKindMap: kinds.AnnotationKindMap{
-				"cascader.tkb.ch/deployment": kinds.DeploymentKind,
-			},
+		KubeClient: fakeclient.New(mgr.GetScheme()),
+		AnnotationKindMap: kinds.AnnotationKindMap{
+			"cascader.tkb.ch/deployment": kinds.DeploymentKind,
 		},
 	}
 
@@ -69,16 +65,13 @@ func TestDeploymentReconciler_Reconcile(t *testing.T) {
 		metricsReg := internalmetrics.NewRegistry(promReg)
 
 		reconciler := &DeploymentReconciler{
-			BaseReconciler: BaseReconciler{
-				KubeClient: fakeClient,
-				Metrics:    metricsReg,
-			},
+			KubeClient: fakeClient,
+			Metrics:    metricsReg,
 		}
 
-		req := ctrl.Request{NamespacedName: types.NamespacedName{
+		req := ctrl.Request{
 			Namespace: "test-namespace",
-			Name:      "nonexistent-deployment",
-		}}
+			Name:      "nonexistent-deployment"}
 
 		result, err := reconciler.Reconcile(t.Context(), req)
 		assert.NoError(t, err, "Expected no error when Deployment is not found")
@@ -97,17 +90,14 @@ func TestDeploymentReconciler_Reconcile(t *testing.T) {
 		metricsReg := internalmetrics.NewRegistry(promReg)
 
 		reconciler := &DeploymentReconciler{
-			BaseReconciler: BaseReconciler{
-				Logger:     &logr.Logger{},
-				KubeClient: fakeClient,
-				Metrics:    metricsReg,
-			},
+			Logger:     &logr.Logger{},
+			KubeClient: fakeClient,
+			Metrics:    metricsReg,
 		}
 
-		req := ctrl.Request{NamespacedName: types.NamespacedName{
+		req := ctrl.Request{
 			Namespace: "test-namespace",
-			Name:      "error-deployment",
-		}}
+			Name:      "error-deployment"}
 
 		result, err := reconciler.Reconcile(t.Context(), req)
 		assert.Error(t, err, "Expected error when Get fails")
@@ -120,14 +110,10 @@ func TestDeploymentReconciler_Reconcile(t *testing.T) {
 
 		// Fake Deployment object with TypeMeta set
 		deployment := &appsv1.Deployment{
-			TypeMeta: metav1.TypeMeta{
-				Kind:       "Deployment",
-				APIVersion: "apps/v1",
-			},
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "test-deployment",
-				Namespace: "test-namespace",
-			},
+			Kind:       "Deployment",
+			APIVersion: "apps/v1",
+			Name:       "test-deployment",
+			Namespace:  "test-namespace",
 		}
 
 		fakeClient := fakeclient.New(scheme, deployment)
@@ -136,17 +122,14 @@ func TestDeploymentReconciler_Reconcile(t *testing.T) {
 		metricsReg := internalmetrics.NewRegistry(promReg)
 
 		reconciler := &DeploymentReconciler{
-			BaseReconciler: BaseReconciler{
-				Logger:     &logr.Logger{},
-				KubeClient: fakeClient,
-				Metrics:    metricsReg,
-			},
+			Logger:     &logr.Logger{},
+			KubeClient: fakeClient,
+			Metrics:    metricsReg,
 		}
 
-		req := ctrl.Request{NamespacedName: types.NamespacedName{
+		req := ctrl.Request{
 			Namespace: "test-namespace",
-			Name:      "test-deployment",
-		}}
+			Name:      "test-deployment"}
 
 		result, err := reconciler.Reconcile(t.Context(), req)
 		assert.NoError(t, err, "Expected no error on successful reconciliation")

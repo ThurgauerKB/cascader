@@ -25,7 +25,6 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	appsv1 "k8s.io/api/apps/v1"
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
 func TestCreateTarget(t *testing.T) {
@@ -37,10 +36,8 @@ func TestCreateTarget(t *testing.T) {
 		t.Parallel()
 
 		origin := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "test-deployment",
-				Namespace: "default",
-			},
+			Name:      "test-deployment",
+			Namespace: "default",
 		}
 
 		target, err := NewTarget(t.Context(), mockClient, kinds.DeploymentKind, "not/valid/reference", origin)
@@ -53,10 +50,8 @@ func TestCreateTarget(t *testing.T) {
 		t.Parallel()
 
 		origin := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "test-deployment",
-				Namespace: "default",
-			},
+			Name:      "test-deployment",
+			Namespace: "default",
 		}
 
 		target, err := NewTarget(t.Context(), mockClient, kinds.DeploymentKind, "default/test-deployment", origin)
@@ -69,10 +64,8 @@ func TestCreateTarget(t *testing.T) {
 		t.Parallel()
 
 		origin := &appsv1.StatefulSet{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "test-statefulset",
-				Namespace: "default",
-			},
+			Name:      "test-statefulset",
+			Namespace: "default",
 		}
 
 		target, err := NewTarget(t.Context(), mockClient, kinds.StatefulSetKind, "default/test-statefulset", origin)
@@ -85,10 +78,8 @@ func TestCreateTarget(t *testing.T) {
 		t.Parallel()
 
 		origin := &appsv1.DaemonSet{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "test-daemonset",
-				Namespace: "default",
-			},
+			Name:      "test-daemonset",
+			Namespace: "default",
 		}
 
 		target, err := NewTarget(t.Context(), mockClient, kinds.DaemonSetKind, "default/test-daemonset", origin)
@@ -101,10 +92,8 @@ func TestCreateTarget(t *testing.T) {
 		t.Parallel()
 
 		origin := &appsv1.ReplicaSet{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "test-replicaset",
-				Namespace: "default",
-			},
+			Name:      "test-replicaset",
+			Namespace: "default",
 		}
 
 		target, err := NewTarget(t.Context(), mockClient, "ReplicaSet", "default/test-replicaset", origin)

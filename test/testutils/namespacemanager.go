@@ -23,7 +23,6 @@ import (
 
 	corev1 "k8s.io/api/core/v1"
 	kerrors "k8s.io/apimachinery/pkg/api/errors"
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
 const namespacePrefix string = "cascader-e2e-test-"
@@ -43,7 +42,7 @@ func NewNamespaceManager() *NamespaceManager {
 // CreateNamespace creates a unique namespace for testing.
 func (m *NamespaceManager) CreateNamespace(ctx context.Context) string {
 	nsName := GenerateUniqueName(namespacePrefix)
-	ns := &corev1.Namespace{ObjectMeta: metav1.ObjectMeta{Name: nsName}}
+	ns := &corev1.Namespace{Name: nsName}
 	Expect(K8sClient.Create(ctx, ns)).To(Succeed())
 	m.namespaces = append(m.namespaces, nsName)
 
@@ -52,7 +51,7 @@ func (m *NamespaceManager) CreateNamespace(ctx context.Context) string {
 
 // DeleteNamespace deletes a namespace by name.
 func (m *NamespaceManager) DeleteNamespace(ctx context.Context, nsName string) {
-	ns := &corev1.Namespace{ObjectMeta: metav1.ObjectMeta{Name: nsName}}
+	ns := &corev1.Namespace{Name: nsName}
 	err := K8sClient.Delete(ctx, ns)
 	if err != nil && !kerrors.IsNotFound(err) {
 		Expect(err).NotTo(HaveOccurred())
@@ -62,7 +61,7 @@ func (m *NamespaceManager) DeleteNamespace(ctx context.Context, nsName string) {
 // Cleanup deletes all namespaces created by the NamespaceManager.
 func (m *NamespaceManager) Cleanup(ctx context.Context) {
 	for _, ns := range m.namespaces {
-		err := K8sClient.Delete(ctx, &corev1.Namespace{ObjectMeta: metav1.ObjectMeta{Name: ns}})
+		err := K8sClient.Delete(ctx, &corev1.Namespace{Name: ns})
 		if err != nil && !kerrors.IsNotFound(err) {
 			Expect(err).NotTo(HaveOccurred())
 		}

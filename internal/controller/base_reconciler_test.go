@@ -83,17 +83,13 @@ func TestBaseReconciler_ReconcileWorkload(t *testing.T) {
 
 	t.Run("Empty Target annotation", func(t *testing.T) {
 		dep1 := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "test-deployment",
-				Namespace: "test-namespace",
-				Annotations: map[string]string{
-					"cascader.tkb.ch/deployment": "",
-				},
+			Name:      "test-deployment",
+			Namespace: "test-namespace",
+			Annotations: map[string]string{
+				"cascader.tkb.ch/deployment": "",
 			},
-			TypeMeta: metav1.TypeMeta{
-				Kind:       "Deployment",
-				APIVersion: "apps/v1",
-			},
+			Kind:       "Deployment",
+			APIVersion: "apps/v1",
 			Status: appsv1.DeploymentStatus{
 				ReadyReplicas:      3,
 				ObservedGeneration: 5,
@@ -109,14 +105,10 @@ func TestBaseReconciler_ReconcileWorkload(t *testing.T) {
 		})
 
 		targetObj := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "another-deployment",
-				Namespace: "test-namespace",
-			},
-			TypeMeta: metav1.TypeMeta{
-				Kind:       "Deployment",
-				APIVersion: "apps/v1",
-			},
+			Name:       "another-deployment",
+			Namespace:  "test-namespace",
+			Kind:       "Deployment",
+			APIVersion: "apps/v1",
 			Status: appsv1.DeploymentStatus{
 				ReadyReplicas:      3,
 				ObservedGeneration: 5,
@@ -147,17 +139,13 @@ func TestBaseReconciler_ReconcileWorkload(t *testing.T) {
 
 	t.Run("Invalid Target annotation", func(t *testing.T) {
 		dep1 := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "test-deployment",
-				Namespace: "test-namespace",
-				Annotations: map[string]string{
-					"cascader.tkb.ch/deployment": "invalid/target/annotation",
-				},
+			Name:      "test-deployment",
+			Namespace: "test-namespace",
+			Annotations: map[string]string{
+				"cascader.tkb.ch/deployment": "invalid/target/annotation",
 			},
-			TypeMeta: metav1.TypeMeta{
-				Kind:       "Deployment",
-				APIVersion: "apps/v1",
-			},
+			Kind:       "Deployment",
+			APIVersion: "apps/v1",
 			Status: appsv1.DeploymentStatus{
 				ReadyReplicas:      3,
 				ObservedGeneration: 5,
@@ -173,14 +161,10 @@ func TestBaseReconciler_ReconcileWorkload(t *testing.T) {
 		})
 
 		targetObj := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "another-deployment",
-				Namespace: "test-namespace",
-			},
-			TypeMeta: metav1.TypeMeta{
-				Kind:       "Deployment",
-				APIVersion: "apps/v1",
-			},
+			Name:       "another-deployment",
+			Namespace:  "test-namespace",
+			Kind:       "Deployment",
+			APIVersion: "apps/v1",
 			Status: appsv1.DeploymentStatus{
 				ReadyReplicas:      3,
 				ObservedGeneration: 5,
@@ -207,18 +191,14 @@ func TestBaseReconciler_ReconcileWorkload(t *testing.T) {
 		t.Parallel()
 
 		dep1 := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "test-deployment",
-				Namespace: "test-namespace",
-				Annotations: map[string]string{
-					"cascader.tkb.ch/deployment":   "test-namespace/another-deployment",
-					"cascader.tkb.ch/requeueAfter": "invalid",
-				},
+			Name:      "test-deployment",
+			Namespace: "test-namespace",
+			Annotations: map[string]string{
+				"cascader.tkb.ch/deployment":   "test-namespace/another-deployment",
+				"cascader.tkb.ch/requeueAfter": "invalid",
 			},
-			TypeMeta: metav1.TypeMeta{
-				Kind:       "Deployment",
-				APIVersion: "apps/v1",
-			},
+			Kind:       "Deployment",
+			APIVersion: "apps/v1",
 			Status: appsv1.DeploymentStatus{
 				ReadyReplicas:      3,
 				ObservedGeneration: 5,
@@ -234,14 +214,10 @@ func TestBaseReconciler_ReconcileWorkload(t *testing.T) {
 		})
 
 		targetObj := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "another-deployment",
-				Namespace: "test-namespace",
-			},
-			TypeMeta: metav1.TypeMeta{
-				Kind:       "Deployment",
-				APIVersion: "apps/v1",
-			},
+			Name:       "another-deployment",
+			Namespace:  "test-namespace",
+			Kind:       "Deployment",
+			APIVersion: "apps/v1",
 			Status: appsv1.DeploymentStatus{
 				ReadyReplicas:      3,
 				ObservedGeneration: 5,
@@ -274,18 +250,14 @@ func TestBaseReconciler_ReconcileWorkload(t *testing.T) {
 		t.Parallel()
 
 		obj := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "test-deployment",
-				Namespace: "test-namespace",
-				Annotations: map[string]string{
-					"cascader.tkb.ch/deployment":   "test-namespace/another-deployment",
-					"cascader.tkb.ch/requeueAfter": "0s",
-				},
+			Name:      "test-deployment",
+			Namespace: "test-namespace",
+			Annotations: map[string]string{
+				"cascader.tkb.ch/deployment":   "test-namespace/another-deployment",
+				"cascader.tkb.ch/requeueAfter": "0s",
 			},
-			TypeMeta: metav1.TypeMeta{
-				Kind:       "Deployment",
-				APIVersion: "apps/v1",
-			},
+			Kind:       "Deployment",
+			APIVersion: "apps/v1",
 			Status: appsv1.DeploymentStatus{
 				ReadyReplicas:      3,
 				ObservedGeneration: 5,
@@ -296,14 +268,10 @@ func TestBaseReconciler_ReconcileWorkload(t *testing.T) {
 		}
 
 		targetObj := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "another-deployment",
-				Namespace: "test-namespace",
-			},
-			TypeMeta: metav1.TypeMeta{
-				Kind:       "Deployment",
-				APIVersion: "apps/v1",
-			},
+			Name:       "another-deployment",
+			Namespace:  "test-namespace",
+			Kind:       "Deployment",
+			APIVersion: "apps/v1",
 			Status: appsv1.DeploymentStatus{
 				ReadyReplicas:      3,
 				ObservedGeneration: 5,
@@ -328,14 +296,10 @@ func TestBaseReconciler_ReconcileWorkload(t *testing.T) {
 		t.Parallel()
 
 		obj := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "test-deployment",
-				Namespace: "test-namespace",
-			},
-			TypeMeta: metav1.TypeMeta{
-				Kind:       "Deployment",
-				APIVersion: "apps/v1",
-			},
+			Name:       "test-deployment",
+			Namespace:  "test-namespace",
+			Kind:       "Deployment",
+			APIVersion: "apps/v1",
 		}
 
 		reconciler := createBaseReconciler(obj)
@@ -349,17 +313,13 @@ func TestBaseReconciler_ReconcileWorkload(t *testing.T) {
 		t.Parallel()
 
 		obj := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "test-deployment",
-				Namespace: "test-namespace",
-				Annotations: map[string]string{
-					"cascader.tkb.ch/deployment": "test-namespace/test-deployment",
-				},
+			Name:      "test-deployment",
+			Namespace: "test-namespace",
+			Annotations: map[string]string{
+				"cascader.tkb.ch/deployment": "test-namespace/test-deployment",
 			},
-			TypeMeta: metav1.TypeMeta{
-				Kind:       "Deployment",
-				APIVersion: "apps/v1",
-			},
+			Kind:       "Deployment",
+			APIVersion: "apps/v1",
 			Status: appsv1.DeploymentStatus{
 				ReadyReplicas:      3,
 				ObservedGeneration: 5,
@@ -388,17 +348,13 @@ func TestBaseReconciler_ReconcileWorkload(t *testing.T) {
 		t.Parallel()
 
 		obj := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "test-deployment",
-				Namespace: "test-namespace",
-				Annotations: map[string]string{
-					"cascader.tkb.ch/deployment": "test-namespace/another-deployment",
-				},
+			Name:      "test-deployment",
+			Namespace: "test-namespace",
+			Annotations: map[string]string{
+				"cascader.tkb.ch/deployment": "test-namespace/another-deployment",
 			},
-			TypeMeta: metav1.TypeMeta{
-				Kind:       "Deployment",
-				APIVersion: "apps/v1",
-			},
+			Kind:       "Deployment",
+			APIVersion: "apps/v1",
 			Status: appsv1.DeploymentStatus{
 				AvailableReplicas:  4,
 				ReadyReplicas:      4,
@@ -418,15 +374,11 @@ func TestBaseReconciler_ReconcileWorkload(t *testing.T) {
 		}
 
 		targetObj := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:       "another-deployment",
-				Namespace:  "test-namespace",
-				Generation: 6,
-			},
-			TypeMeta: metav1.TypeMeta{
-				Kind:       "Deployment",
-				APIVersion: "apps/v1",
-			},
+			Name:       "another-deployment",
+			Namespace:  "test-namespace",
+			Generation: 6,
+			Kind:       "Deployment",
+			APIVersion: "apps/v1",
 			Status: appsv1.DeploymentStatus{
 				AvailableReplicas:  4,
 				ReadyReplicas:      4,
@@ -460,17 +412,13 @@ func TestBaseReconciler_ReconcileWorkload(t *testing.T) {
 		t.Parallel()
 
 		sourceObj := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "test-deployment",
-				Namespace: "test-namespace",
-				Annotations: map[string]string{
-					"cascader.tkb.ch/deployment": "test-namespace/target-deployment",
-				},
+			Name:      "test-deployment",
+			Namespace: "test-namespace",
+			Annotations: map[string]string{
+				"cascader.tkb.ch/deployment": "test-namespace/target-deployment",
 			},
-			TypeMeta: metav1.TypeMeta{
-				Kind:       "Deployment",
-				APIVersion: "apps/v1",
-			},
+			Kind:       "Deployment",
+			APIVersion: "apps/v1",
 			Status: appsv1.DeploymentStatus{
 				ReadyReplicas:      3,
 				ObservedGeneration: 5,
@@ -481,14 +429,10 @@ func TestBaseReconciler_ReconcileWorkload(t *testing.T) {
 		}
 
 		targetObj := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "target-deployment",
-				Namespace: "test-namespace",
-			},
-			TypeMeta: metav1.TypeMeta{
-				Kind:       "Deployment",
-				APIVersion: "apps/v1",
-			},
+			Name:       "target-deployment",
+			Namespace:  "test-namespace",
+			Kind:       "Deployment",
+			APIVersion: "apps/v1",
 			Status: appsv1.DeploymentStatus{
 				ReadyReplicas:      3,
 				UpdatedReplicas:    3,
@@ -511,12 +455,10 @@ func TestBaseReconciler_ReconcileWorkload(t *testing.T) {
 		t.Parallel()
 
 		obj := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "test-deployment",
-				Namespace: "test-namespace",
-				Annotations: map[string]string{
-					"cascader.tkb.ch/deployment": "test-namespace/another-deployment, test-namespace/notfound-deployment",
-				},
+			Name:      "test-deployment",
+			Namespace: "test-namespace",
+			Annotations: map[string]string{
+				"cascader.tkb.ch/deployment": "test-namespace/another-deployment, test-namespace/notfound-deployment",
 			},
 			Status: appsv1.DeploymentStatus{
 				AvailableReplicas:  4,
@@ -530,10 +472,8 @@ func TestBaseReconciler_ReconcileWorkload(t *testing.T) {
 		}
 
 		targetObj := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "another-deployment",
-				Namespace: "test-namespace",
-			},
+			Name:      "another-deployment",
+			Namespace: "test-namespace",
 			Status: appsv1.DeploymentStatus{
 				ReadyReplicas:      4,
 				UpdatedReplicas:    4,
@@ -545,10 +485,8 @@ func TestBaseReconciler_ReconcileWorkload(t *testing.T) {
 		}
 
 		notfoundDeployment := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "notfound-deployment",
-				Namespace: "test-namespace",
-			},
+			Name:      "notfound-deployment",
+			Namespace: "test-namespace",
 			Status: appsv1.DeploymentStatus{
 				AvailableReplicas:  4,
 				ReadyReplicas:      4,
@@ -587,12 +525,10 @@ func TestBaseReconciler_ReconcileWorkload(t *testing.T) {
 		t.Parallel()
 
 		obj := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "notfound-deployment",
-				Namespace: "test-namespace",
-				Annotations: map[string]string{
-					"cascader.tkb.ch/deployment": "test-namespace/another-deployment",
-				},
+			Name:      "notfound-deployment",
+			Namespace: "test-namespace",
+			Annotations: map[string]string{
+				"cascader.tkb.ch/deployment": "test-namespace/another-deployment",
 			},
 			Status: appsv1.DeploymentStatus{
 				AvailableReplicas:  4,
@@ -632,7 +568,7 @@ func TestObserveRestart(t *testing.T) {
 	t.Run("records an unobserved restart", func(t *testing.T) {
 		t.Parallel()
 
-		deployment := &appsv1.Deployment{ObjectMeta: metav1.ObjectMeta{Name: "source", Namespace: "default"}}
+		deployment := &appsv1.Deployment{Name: "source", Namespace: "default"}
 		reconciler := createBaseReconciler(deployment)
 
 		observed, err := reconciler.observeRestart(
@@ -650,13 +586,12 @@ func TestObserveRestart(t *testing.T) {
 		t.Parallel()
 
 		const observedAt = "2026-01-02T03:04:05Z"
-		deployment := &appsv1.Deployment{ObjectMeta: metav1.ObjectMeta{
+		deployment := &appsv1.Deployment{
 			Name:      "source",
 			Namespace: "default",
 			Annotations: map[string]string{
 				"cascader.tkb.ch/last-observed-restart": observedAt,
-			},
-		}}
+			}}
 		reconciler := createBaseReconciler(deployment)
 
 		observed, err := reconciler.observeRestart(
@@ -677,14 +612,13 @@ func TestLoadTargets(t *testing.T) {
 	t.Run("extracts configured targets", func(t *testing.T) {
 		t.Parallel()
 
-		target := &appsv1.Deployment{ObjectMeta: metav1.ObjectMeta{Name: "target", Namespace: "default"}}
-		deployment := &appsv1.Deployment{ObjectMeta: metav1.ObjectMeta{
+		target := &appsv1.Deployment{Name: "target", Namespace: "default"}
+		deployment := &appsv1.Deployment{
 			Name:      "source",
 			Namespace: "default",
 			Annotations: map[string]string{
 				"cascader.tkb.ch/deployment": "target",
-			},
-		}}
+			}}
 		reconciler := createBaseReconciler(deployment, target)
 
 		targets, err := reconciler.loadTargets(t.Context(), &workloads.DeploymentWorkload{Deployment: deployment})
@@ -697,13 +631,12 @@ func TestLoadTargets(t *testing.T) {
 	t.Run("returns invalid references as errors", func(t *testing.T) {
 		t.Parallel()
 
-		deployment := &appsv1.Deployment{ObjectMeta: metav1.ObjectMeta{
+		deployment := &appsv1.Deployment{
 			Name:      "source",
 			Namespace: "default",
 			Annotations: map[string]string{
 				"cascader.tkb.ch/deployment": "invalid//reference",
-			},
-		}}
+			}}
 		reconciler := createBaseReconciler(deployment)
 
 		targets, err := reconciler.loadTargets(t.Context(), &workloads.DeploymentWorkload{Deployment: deployment})
@@ -720,7 +653,7 @@ func TestHandleDependencyCycle(t *testing.T) {
 	t.Run("records a direct cycle", func(t *testing.T) {
 		t.Parallel()
 
-		deployment := &appsv1.Deployment{ObjectMeta: metav1.ObjectMeta{Name: "source", Namespace: "default"}}
+		deployment := &appsv1.Deployment{Name: "source", Namespace: "default"}
 		reconciler := createBaseReconciler(deployment)
 		workload := &workloads.DeploymentWorkload{Deployment: deployment}
 		cycleTarget := targets.NewDeployment("default", "source", reconciler.KubeClient)
@@ -734,7 +667,7 @@ func TestHandleDependencyCycle(t *testing.T) {
 	t.Run("continues without a cycle", func(t *testing.T) {
 		t.Parallel()
 
-		deployment := &appsv1.Deployment{ObjectMeta: metav1.ObjectMeta{Name: "source", Namespace: "default"}}
+		deployment := &appsv1.Deployment{Name: "source", Namespace: "default"}
 		reconciler := createBaseReconciler(deployment)
 
 		detected, err := reconciler.handleDependencyCycle(
@@ -772,13 +705,12 @@ func TestRequeueIfUnstable(t *testing.T) {
 func TestCompleteReloads(t *testing.T) {
 	t.Parallel()
 
-	deployment := &appsv1.Deployment{ObjectMeta: metav1.ObjectMeta{
+	deployment := &appsv1.Deployment{
 		Name:      "source",
 		Namespace: "default",
 		Annotations: map[string]string{
 			"cascader.tkb.ch/last-observed-restart": "2026-01-02T03:04:05Z",
-		},
-	}}
+		}}
 	reconciler := createBaseReconciler(deployment)
 
 	succeeded, err := reconciler.completeReloads(
@@ -804,12 +736,10 @@ func TestSetLastObservedRestartAnnotation(t *testing.T) {
 		ctx := t.Context()
 
 		dep := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "test-deployment",
-				Namespace: "default",
-				Annotations: map[string]string{
-					flag.LastObservedRestartAnnotation: now,
-				},
+			Name:      "test-deployment",
+			Namespace: "default",
+			Annotations: map[string]string{
+				flag.LastObservedRestartAnnotation: now,
 			},
 		}
 
@@ -838,12 +768,10 @@ func TestClearLastObservedRestartAnnotation(t *testing.T) {
 		ctx := t.Context()
 
 		dep := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "test-deployment",
-				Namespace: "default",
-				Annotations: map[string]string{
-					flag.LastObservedRestartAnnotation: now,
-				},
+			Name:      "test-deployment",
+			Namespace: "default",
+			Annotations: map[string]string{
+				flag.LastObservedRestartAnnotation: now,
 			},
 		}
 
@@ -869,10 +797,8 @@ func TestExtractTargets(t *testing.T) {
 		reconciler := createBaseReconciler()
 
 		obj := &corev1.Pod{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "test-pod",
-				Namespace: "default",
-			},
+			Name:      "test-pod",
+			Namespace: "default",
 		}
 
 		targets, err := reconciler.extractTargets(t.Context(), obj)
@@ -884,34 +810,26 @@ func TestExtractTargets(t *testing.T) {
 		t.Parallel()
 
 		preloadedObject := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "test-deployment",
-				Namespace: "default",
-				Annotations: map[string]string{
-					"cascader.tkb.ch/deployment": "test-target",
-				},
+			Name:      "test-deployment",
+			Namespace: "default",
+			Annotations: map[string]string{
+				"cascader.tkb.ch/deployment": "test-target",
 			},
 		}
 		preloadedTarget := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "test-target",
-				Namespace: "default",
-			},
-			TypeMeta: metav1.TypeMeta{
-				Kind:       "Deployment",
-				APIVersion: "apps/v1",
-			},
+			Name:       "test-target",
+			Namespace:  "default",
+			Kind:       "Deployment",
+			APIVersion: "apps/v1",
 		}
 
 		reconciler := createBaseReconciler(preloadedObject, preloadedTarget)
 
 		obj := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "test-deployment",
-				Namespace: "default",
-				Annotations: map[string]string{
-					"cascader.tkb.ch/deployment": "test-target,",
-				},
+			Name:      "test-deployment",
+			Namespace: "default",
+			Annotations: map[string]string{
+				"cascader.tkb.ch/deployment": "test-target,",
 			},
 		}
 
@@ -926,12 +844,10 @@ func TestExtractTargets(t *testing.T) {
 		reconciler := createBaseReconciler()
 
 		obj := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "test-deployment",
-				Namespace: "default",
-				Annotations: map[string]string{
-					"cascader.tkb.ch/deployment": "",
-				},
+			Name:      "test-deployment",
+			Namespace: "default",
+			Annotations: map[string]string{
+				"cascader.tkb.ch/deployment": "",
 			},
 		}
 
@@ -948,12 +864,10 @@ func TestExtractTargets(t *testing.T) {
 		reconciler := createBaseReconciler()
 
 		obj := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "test-deployment",
-				Namespace: "default",
-				Annotations: map[string]string{
-					"cascder.tkb.ch": "other-annotation",
-				},
+			Name:      "test-deployment",
+			Namespace: "default",
+			Annotations: map[string]string{
+				"cascder.tkb.ch": "other-annotation",
 			},
 		}
 
@@ -968,12 +882,10 @@ func TestExtractTargets(t *testing.T) {
 		reconciler := createBaseReconciler()
 
 		obj := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "test-deployment",
-				Namespace: "default",
-				Annotations: map[string]string{
-					"cascader.tkb.ch/deployment": "invalid//annotation",
-				},
+			Name:      "test-deployment",
+			Namespace: "default",
+			Annotations: map[string]string{
+				"cascader.tkb.ch/deployment": "invalid//annotation",
 			},
 		}
 
@@ -994,10 +906,8 @@ func TestTriggerReloads(t *testing.T) {
 		t.Parallel()
 
 		sts1 := &appsv1.StatefulSet{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "statefulset-1",
-				Namespace: "default",
-			},
+			Name:      "statefulset-1",
+			Namespace: "default",
 			Spec: appsv1.StatefulSetSpec{
 				Template: corev1.PodTemplateSpec{
 					ObjectMeta: metav1.ObjectMeta{
@@ -1007,10 +917,8 @@ func TestTriggerReloads(t *testing.T) {
 			},
 		}
 		sts2 := &appsv1.StatefulSet{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "statefulset-2",
-				Namespace: "default",
-			},
+			Name:      "statefulset-2",
+			Namespace: "default",
 			Spec: appsv1.StatefulSetSpec{
 				Template: corev1.PodTemplateSpec{
 					ObjectMeta: metav1.ObjectMeta{
@@ -1041,10 +949,8 @@ func TestTriggerReloads(t *testing.T) {
 		t.Parallel()
 
 		sts := &appsv1.StatefulSet{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "valid-statefulset",
-				Namespace: "default",
-			},
+			Name:      "valid-statefulset",
+			Namespace: "default",
 			Spec: appsv1.StatefulSetSpec{
 				Template: corev1.PodTemplateSpec{
 					ObjectMeta: metav1.ObjectMeta{
@@ -1075,10 +981,8 @@ func TestTriggerReloads(t *testing.T) {
 		t.Parallel()
 
 		sts := &appsv1.StatefulSet{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "valid-statefulset",
-				Namespace: "default",
-			},
+			Name:      "valid-statefulset",
+			Namespace: "default",
 			Spec: appsv1.StatefulSetSpec{
 				Template: corev1.PodTemplateSpec{
 					ObjectMeta: metav1.ObjectMeta{
@@ -1115,10 +1019,8 @@ func TestRequeueDurationFor(t *testing.T) {
 		t.Parallel()
 
 		obj := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "test-pod",
-				Namespace: "test-namespace",
-			},
+			Name:      "test-pod",
+			Namespace: "test-namespace",
 		}
 
 		duration, err := reconciler.requeueDurationFor(obj)
@@ -1130,12 +1032,10 @@ func TestRequeueDurationFor(t *testing.T) {
 		t.Parallel()
 
 		obj := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "test-pod",
-				Namespace: "test-namespace",
-				Annotations: map[string]string{
-					"other.annotation": "10s",
-				},
+			Name:      "test-pod",
+			Namespace: "test-namespace",
+			Annotations: map[string]string{
+				"other.annotation": "10s",
 			},
 		}
 
@@ -1148,12 +1048,10 @@ func TestRequeueDurationFor(t *testing.T) {
 		t.Parallel()
 
 		obj := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "test-pod",
-				Namespace: "test-namespace",
-				Annotations: map[string]string{
-					"cascader.tkb.ch/requeueAfter": "",
-				},
+			Name:      "test-pod",
+			Namespace: "test-namespace",
+			Annotations: map[string]string{
+				"cascader.tkb.ch/requeueAfter": "",
 			},
 		}
 
@@ -1166,12 +1064,10 @@ func TestRequeueDurationFor(t *testing.T) {
 		t.Parallel()
 
 		obj := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "test-pod",
-				Namespace: "test-namespace",
-				Annotations: map[string]string{
-					"cascader.tkb.ch/requeueAfter": "invalid-duration",
-				},
+			Name:      "test-pod",
+			Namespace: "test-namespace",
+			Annotations: map[string]string{
+				"cascader.tkb.ch/requeueAfter": "invalid-duration",
 			},
 		}
 
@@ -1185,12 +1081,10 @@ func TestRequeueDurationFor(t *testing.T) {
 		t.Parallel()
 
 		obj := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "test-pod",
-				Namespace: "test-namespace",
-				Annotations: map[string]string{
-					"cascader.tkb.ch/requeueAfter": "10s",
-				},
+			Name:      "test-pod",
+			Namespace: "test-namespace",
+			Annotations: map[string]string{
+				"cascader.tkb.ch/requeueAfter": "10s",
 			},
 		}
 

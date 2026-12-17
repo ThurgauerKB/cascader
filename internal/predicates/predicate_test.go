@@ -45,10 +45,8 @@ func TestWrapSingleObjectCheck(t *testing.T) {
 		t.Parallel()
 
 		newObj := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "test-deployment",
-				Namespace: "default",
-			},
+			Name:      "test-deployment",
+			Namespace: "default",
 		}
 
 		result := updateCheck(nil, newObj)
@@ -59,10 +57,8 @@ func TestWrapSingleObjectCheck(t *testing.T) {
 		t.Parallel()
 
 		newObj := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "test-deployment",
-				Namespace: "non-default",
-			},
+			Name:      "test-deployment",
+			Namespace: "non-default",
 		}
 
 		result := updateCheck(nil, newObj)
@@ -73,10 +69,8 @@ func TestWrapSingleObjectCheck(t *testing.T) {
 		t.Parallel()
 
 		newObj := &appsv1.StatefulSet{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "test-statefulset",
-				Namespace: "default",
-			},
+			Name:      "test-statefulset",
+			Namespace: "default",
 			Spec: appsv1.StatefulSetSpec{
 				Template: corev1.PodTemplateSpec{
 					Spec: corev1.PodSpec{
@@ -112,9 +106,7 @@ func TestNewPredicate(t *testing.T) {
 		predicate := NewPredicate(annotationKindMap, SpecChanged)
 
 		oldObj := &appsv1.StatefulSet{
-			ObjectMeta: metav1.ObjectMeta{
-				Annotations: map[string]string{},
-			},
+			Annotations: map[string]string{},
 			Spec: appsv1.StatefulSetSpec{
 				Template: corev1.PodTemplateSpec{
 					Spec: corev1.PodSpec{
@@ -129,9 +121,7 @@ func TestNewPredicate(t *testing.T) {
 			},
 		}
 		newObj := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Annotations: map[string]string{},
-			},
+			Annotations: map[string]string{},
 			Spec: appsv1.DeploymentSpec{
 				Template: corev1.PodTemplateSpec{
 					Spec: corev1.PodSpec{
@@ -157,10 +147,8 @@ func TestNewPredicate(t *testing.T) {
 		predicate := NewPredicate(annotationKindMap, SpecChanged)
 
 		oldObj := &appsv1.StatefulSet{
-			ObjectMeta: metav1.ObjectMeta{
-				Annotations: map[string]string{
-					"cascader.tkb.ch/statefulset": "target",
-				},
+			Annotations: map[string]string{
+				"cascader.tkb.ch/statefulset": "target",
 			},
 			Spec: appsv1.StatefulSetSpec{
 				Template: corev1.PodTemplateSpec{
@@ -176,10 +164,8 @@ func TestNewPredicate(t *testing.T) {
 			},
 		}
 		newObj := &appsv1.StatefulSet{
-			ObjectMeta: metav1.ObjectMeta{
-				Annotations: map[string]string{
-					"cascader.tkb.ch/statefulset": "target",
-				},
+			Annotations: map[string]string{
+				"cascader.tkb.ch/statefulset": "target",
 			},
 			Spec: appsv1.StatefulSetSpec{
 				Template: corev1.PodTemplateSpec{
@@ -206,10 +192,8 @@ func TestNewPredicate(t *testing.T) {
 		predicate := NewPredicate(annotationKindMap, SpecChanged)
 
 		oldObj := &appsv1.StatefulSet{
-			ObjectMeta: metav1.ObjectMeta{
-				Annotations: map[string]string{
-					"cascader.tkb.ch/statefulset": "target",
-				},
+			Annotations: map[string]string{
+				"cascader.tkb.ch/statefulset": "target",
 			},
 			Spec: appsv1.StatefulSetSpec{
 				Template: corev1.PodTemplateSpec{
@@ -223,10 +207,8 @@ func TestNewPredicate(t *testing.T) {
 		}
 
 		newObj := &appsv1.StatefulSet{
-			ObjectMeta: metav1.ObjectMeta{
-				Annotations: map[string]string{
-					"cascader.tkb.ch/statefulset": "target",
-				},
+			Annotations: map[string]string{
+				"cascader.tkb.ch/statefulset": "target",
 			},
 			Spec: appsv1.StatefulSetSpec{
 				Template: corev1.PodTemplateSpec{
@@ -251,14 +233,10 @@ func TestNewPredicate(t *testing.T) {
 		predicate := NewPredicate(annotationKindMap, SpecChanged)
 
 		oldObj := &appsv1.StatefulSet{
-			ObjectMeta: metav1.ObjectMeta{
-				Annotations: map[string]string{},
-			},
+			Annotations: map[string]string{},
 		}
 		newObj := &appsv1.StatefulSet{
-			ObjectMeta: metav1.ObjectMeta{
-				Annotations: map[string]string{},
-			},
+			Annotations: map[string]string{},
 		}
 		event := event.UpdateEvent{ObjectOld: oldObj, ObjectNew: newObj}
 
@@ -272,10 +250,8 @@ func TestNewPredicate(t *testing.T) {
 		predicate := NewPredicate(annotationKindMap)
 
 		obj := &appsv1.StatefulSet{
-			ObjectMeta: metav1.ObjectMeta{
-				Annotations: map[string]string{
-					"cascader.tkb.ch/statefulset": "target",
-				},
+			Annotations: map[string]string{
+				"cascader.tkb.ch/statefulset": "target",
 			},
 		}
 		event := event.DeleteEvent{Object: obj}
@@ -290,9 +266,7 @@ func TestNewPredicate(t *testing.T) {
 		predicate := NewPredicate(annotationKindMap)
 
 		obj := &appsv1.StatefulSet{
-			ObjectMeta: metav1.ObjectMeta{
-				Annotations: map[string]string{},
-			},
+			Annotations: map[string]string{},
 		}
 		event := event.DeleteEvent{Object: obj}
 
@@ -306,12 +280,10 @@ func TestNewPredicate(t *testing.T) {
 		predicate := NewPredicate(annotationKindMap)
 
 		obj := &appsv1.StatefulSet{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "test",
-				Namespace: "default",
-				Annotations: map[string]string{
-					"cascader.tkb.ch/statefulset": "target",
-				},
+			Name:      "test",
+			Namespace: "default",
+			Annotations: map[string]string{
+				"cascader.tkb.ch/statefulset": "target",
 			},
 		}
 		event := event.CreateEvent{Object: obj}
@@ -326,12 +298,10 @@ func TestNewPredicate(t *testing.T) {
 		predicate := NewPredicate(annotationKindMap, SpecChanged)
 
 		oldObj := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "test",
-				Namespace: "default",
-				Annotations: map[string]string{
-					"cascader.tkb.ch/deployment": "target",
-				},
+			Name:      "test",
+			Namespace: "default",
+			Annotations: map[string]string{
+				"cascader.tkb.ch/deployment": "target",
 			},
 			Spec: appsv1.DeploymentSpec{
 				Template: corev1.PodTemplateSpec{
@@ -348,12 +318,10 @@ func TestNewPredicate(t *testing.T) {
 		}
 
 		newObj := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "test",
-				Namespace: "default",
-				Annotations: map[string]string{
-					"cascader.tkb.ch/deployment": "target",
-				},
+			Name:      "test",
+			Namespace: "default",
+			Annotations: map[string]string{
+				"cascader.tkb.ch/deployment": "target",
 			},
 			Spec: appsv1.DeploymentSpec{
 				Template: corev1.PodTemplateSpec{
@@ -380,12 +348,10 @@ func TestNewPredicate(t *testing.T) {
 		predicate := NewPredicate(annotationKindMap, SpecChanged)
 
 		obj := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "test",
-				Namespace: "default",
-				Annotations: map[string]string{
-					"unwanted": "target",
-				},
+			Name:      "test",
+			Namespace: "default",
+			Annotations: map[string]string{
+				"unwanted": "target",
 			},
 			Status: appsv1.DeploymentStatus{ObservedGeneration: 2},
 		}

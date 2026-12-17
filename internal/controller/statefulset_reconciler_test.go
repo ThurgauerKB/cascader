@@ -28,9 +28,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/thurgauerkb/cascader/test/fakeclient"
 	appsv1 "k8s.io/api/apps/v1"
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime"
-	"k8s.io/apimachinery/pkg/types"
 	ctrl "sigs.k8s.io/controller-runtime"
 	"sigs.k8s.io/controller-runtime/pkg/manager"
 )
@@ -42,11 +40,9 @@ func TestStatefulSetReconciler_SetupWithManager(t *testing.T) {
 	assert.NoError(t, err, "Failed to create manager")
 
 	reconciler := &StatefulSetReconciler{
-		BaseReconciler: BaseReconciler{
-			KubeClient: fakeclient.New(mgr.GetScheme()),
-			AnnotationKindMap: kinds.AnnotationKindMap{
-				"cascader.tkb.ch/statefulset": kinds.StatefulSetKind,
-			},
+		KubeClient: fakeclient.New(mgr.GetScheme()),
+		AnnotationKindMap: kinds.AnnotationKindMap{
+			"cascader.tkb.ch/statefulset": kinds.StatefulSetKind,
 		},
 	}
 
@@ -69,16 +65,13 @@ func TestStatefulSetReconciler_Reconcile(t *testing.T) {
 		metricsReg := internalmetrics.NewRegistry(promReg)
 
 		reconciler := &StatefulSetReconciler{
-			BaseReconciler: BaseReconciler{
-				KubeClient: fakeClient,
-				Metrics:    metricsReg,
-			},
+			KubeClient: fakeClient,
+			Metrics:    metricsReg,
 		}
 
-		req := ctrl.Request{NamespacedName: types.NamespacedName{
+		req := ctrl.Request{
 			Namespace: "test-namespace",
-			Name:      "nonexistent-statefulset",
-		}}
+			Name:      "nonexistent-statefulset"}
 
 		result, err := reconciler.Reconcile(t.Context(), req)
 		assert.NoError(t, err, "Expected no error when StatefulSet is not found")
@@ -98,16 +91,13 @@ func TestStatefulSetReconciler_Reconcile(t *testing.T) {
 		metricsReg := internalmetrics.NewRegistry(promReg)
 
 		reconciler := &StatefulSetReconciler{
-			BaseReconciler: BaseReconciler{
-				KubeClient: fakeClient,
-				Metrics:    metricsReg,
-			},
+			KubeClient: fakeClient,
+			Metrics:    metricsReg,
 		}
 
-		req := ctrl.Request{NamespacedName: types.NamespacedName{
+		req := ctrl.Request{
 			Namespace: "test-namespace",
-			Name:      "error-statefulset",
-		}}
+			Name:      "error-statefulset"}
 
 		result, err := reconciler.Reconcile(t.Context(), req)
 		assert.Error(t, err, "Expected error when Get fails")
@@ -119,14 +109,10 @@ func TestStatefulSetReconciler_Reconcile(t *testing.T) {
 
 		// Fake StatefulSet object with TypeMeta set
 		statefulset := &appsv1.StatefulSet{
-			TypeMeta: metav1.TypeMeta{
-				Kind:       "StatefulSet",
-				APIVersion: "apps/v1",
-			},
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "test-statefulset",
-				Namespace: "test-namespace",
-			},
+			Kind:       "StatefulSet",
+			APIVersion: "apps/v1",
+			Name:       "test-statefulset",
+			Namespace:  "test-namespace",
 		}
 
 		fakeClient := fakeclient.New(scheme, statefulset)
@@ -135,17 +121,14 @@ func TestStatefulSetReconciler_Reconcile(t *testing.T) {
 		metricsReg := internalmetrics.NewRegistry(promReg)
 
 		reconciler := &StatefulSetReconciler{
-			BaseReconciler: BaseReconciler{
-				Logger:     &logr.Logger{},
-				KubeClient: fakeClient,
-				Metrics:    metricsReg,
-			},
+			Logger:     &logr.Logger{},
+			KubeClient: fakeClient,
+			Metrics:    metricsReg,
 		}
 
-		req := ctrl.Request{NamespacedName: types.NamespacedName{
+		req := ctrl.Request{
 			Namespace: "test-namespace",
-			Name:      "test-statefulset",
-		}}
+			Name:      "test-statefulset"}
 
 		result, err := reconciler.Reconcile(t.Context(), req)
 		assert.NoError(t, err, "Expected no error on successful reconciliation")

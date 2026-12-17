@@ -26,7 +26,6 @@ import (
 	"github.com/stretchr/testify/require"
 	appsv1 "k8s.io/api/apps/v1"
 	corev1 "k8s.io/api/core/v1"
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
 func TestHasAnnotation(t *testing.T) {
@@ -36,10 +35,8 @@ func TestHasAnnotation(t *testing.T) {
 		t.Parallel()
 
 		obj := &corev1.Pod{
-			ObjectMeta: metav1.ObjectMeta{
-				Annotations: map[string]string{
-					"desired-annotation": "value",
-				},
+			Annotations: map[string]string{
+				"desired-annotation": "value",
 			},
 		}
 
@@ -55,10 +52,8 @@ func TestHasAnnotation(t *testing.T) {
 		t.Parallel()
 
 		obj := &corev1.Pod{
-			ObjectMeta: metav1.ObjectMeta{
-				Annotations: map[string]string{
-					"other-annotation": "value",
-				},
+			Annotations: map[string]string{
+				"other-annotation": "value",
 			},
 		}
 
@@ -235,10 +230,8 @@ func TestHashTemplate(t *testing.T) {
 		t.Parallel()
 
 		template := corev1.PodTemplateSpec{
-			ObjectMeta: metav1.ObjectMeta{
-				Annotations: map[string]string{
-					"annotation": "value",
-				},
+			Annotations: map[string]string{
+				"annotation": "value",
 			},
 		}
 
@@ -250,8 +243,8 @@ func TestHashTemplate(t *testing.T) {
 	t.Run("Error on marshaling failure", func(t *testing.T) {
 		t.Parallel()
 
-		template := corev1.PodTemplateSpec{}
-		template.Annotations = nil // Ensure no annotations
+		template := corev1.PodTemplateSpec{
+			Annotations: nil} // Ensure no annotations
 
 		hash, err := hashTemplate(template)
 		assert.NoError(t, err, "Expected no error for valid PodTemplateSpec without annotations")
@@ -500,14 +493,14 @@ func TestScaledToZero(t *testing.T) {
 		t.Parallel()
 
 		oldDeployment := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{Name: "test-deployment", Namespace: "default"},
+			Name: "test-deployment", Namespace: "default",
 			Spec: appsv1.DeploymentSpec{
 				Replicas: testutils.Int32Ptr(3),
 			},
 		}
 
 		newDeployment := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{Name: "test-deployment", Namespace: "default"},
+			Name: "test-deployment", Namespace: "default",
 			Spec: appsv1.DeploymentSpec{
 				Replicas: testutils.Int32Ptr(0),
 			},
@@ -520,14 +513,14 @@ func TestScaledToZero(t *testing.T) {
 		t.Parallel()
 
 		oldSts := &appsv1.StatefulSet{
-			ObjectMeta: metav1.ObjectMeta{Name: "test-statefuset", Namespace: "default"},
+			Name: "test-statefuset", Namespace: "default",
 			Spec: appsv1.StatefulSetSpec{
 				Replicas: testutils.Int32Ptr(3),
 			},
 		}
 
 		newSts := &appsv1.StatefulSet{
-			ObjectMeta: metav1.ObjectMeta{Name: "test-statefuset", Namespace: "default"},
+			Name: "test-statefuset", Namespace: "default",
 			Spec: appsv1.StatefulSetSpec{
 				Replicas: testutils.Int32Ptr(0),
 			},
@@ -540,16 +533,16 @@ func TestScaledToZero(t *testing.T) {
 		t.Parallel()
 
 		oldDS := &appsv1.DaemonSet{
-			ObjectMeta: metav1.ObjectMeta{Name: "test-ds", Namespace: "default"},
-			Spec:       appsv1.DaemonSetSpec{},
+			Name: "test-ds", Namespace: "default",
+			Spec: appsv1.DaemonSetSpec{},
 			Status: appsv1.DaemonSetStatus{
 				NumberReady: 1,
 			},
 		}
 
 		newDS := &appsv1.DaemonSet{
-			ObjectMeta: metav1.ObjectMeta{Name: "test-ds", Namespace: "default"},
-			Spec:       appsv1.DaemonSetSpec{},
+			Name: "test-ds", Namespace: "default",
+			Spec: appsv1.DaemonSetSpec{},
 			Status: appsv1.DaemonSetStatus{
 				NumberReady: 0,
 			},
@@ -562,11 +555,11 @@ func TestScaledToZero(t *testing.T) {
 		t.Parallel()
 
 		oldDaemonSet := &appsv1.DaemonSet{
-			ObjectMeta: metav1.ObjectMeta{Name: "test-daemonset", Namespace: "default"},
+			Name: "test-daemonset", Namespace: "default",
 		}
 
 		newSTS := &appsv1.StatefulSet{
-			ObjectMeta: metav1.ObjectMeta{Name: "test-sts", Namespace: "default"},
+			Name: "test-sts", Namespace: "default",
 			Spec: appsv1.StatefulSetSpec{
 				Replicas: testutils.Int32Ptr(2),
 			},
@@ -583,14 +576,14 @@ func TestScaledFromZero(t *testing.T) {
 		t.Parallel()
 
 		oldDeployment := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{Name: "test-deployment", Namespace: "default"},
+			Name: "test-deployment", Namespace: "default",
 			Spec: appsv1.DeploymentSpec{
 				Replicas: testutils.Int32Ptr(0),
 			},
 		}
 
 		newDeployment := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{Name: "test-deployment", Namespace: "default"},
+			Name: "test-deployment", Namespace: "default",
 			Spec: appsv1.DeploymentSpec{
 				Replicas: testutils.Int32Ptr(3),
 			},
@@ -603,14 +596,14 @@ func TestScaledFromZero(t *testing.T) {
 		t.Parallel()
 
 		oldSts := &appsv1.StatefulSet{
-			ObjectMeta: metav1.ObjectMeta{Name: "test-statefuset", Namespace: "default"},
+			Name: "test-statefuset", Namespace: "default",
 			Spec: appsv1.StatefulSetSpec{
 				Replicas: testutils.Int32Ptr(0),
 			},
 		}
 
 		newSts := &appsv1.StatefulSet{
-			ObjectMeta: metav1.ObjectMeta{Name: "test-statefuset", Namespace: "default"},
+			Name: "test-statefuset", Namespace: "default",
 			Spec: appsv1.StatefulSetSpec{
 				Replicas: testutils.Int32Ptr(4),
 			},
@@ -623,16 +616,16 @@ func TestScaledFromZero(t *testing.T) {
 		t.Parallel()
 
 		oldDS := &appsv1.DaemonSet{
-			ObjectMeta: metav1.ObjectMeta{Name: "test-ds", Namespace: "default"},
-			Spec:       appsv1.DaemonSetSpec{},
+			Name: "test-ds", Namespace: "default",
+			Spec: appsv1.DaemonSetSpec{},
 			Status: appsv1.DaemonSetStatus{
 				NumberReady: 0,
 			},
 		}
 
 		newDS := &appsv1.DaemonSet{
-			ObjectMeta: metav1.ObjectMeta{Name: "test-ds", Namespace: "default"},
-			Spec:       appsv1.DaemonSetSpec{},
+			Name: "test-ds", Namespace: "default",
+			Spec: appsv1.DaemonSetSpec{},
 			Status: appsv1.DaemonSetStatus{
 				NumberReady: 1,
 			},
@@ -645,14 +638,14 @@ func TestScaledFromZero(t *testing.T) {
 		t.Parallel()
 
 		oldSTS := &appsv1.StatefulSet{
-			ObjectMeta: metav1.ObjectMeta{Name: "test-sts", Namespace: "default"},
+			Name: "test-sts", Namespace: "default",
 			Spec: appsv1.StatefulSetSpec{
 				Replicas: testutils.Int32Ptr(1),
 			},
 		}
 
 		newSTS := &appsv1.StatefulSet{
-			ObjectMeta: metav1.ObjectMeta{Name: "test-sts", Namespace: "default"},
+			Name: "test-sts", Namespace: "default",
 			Spec: appsv1.StatefulSetSpec{
 				Replicas: testutils.Int32Ptr(2),
 			},
@@ -665,11 +658,11 @@ func TestScaledFromZero(t *testing.T) {
 		t.Parallel()
 
 		oldRs := &appsv1.ReplicaSet{
-			ObjectMeta: metav1.ObjectMeta{Name: "test-replicaset", Namespace: "default"},
+			Name: "test-replicaset", Namespace: "default",
 		}
 
 		newSTS := &appsv1.StatefulSet{
-			ObjectMeta: metav1.ObjectMeta{Name: "test-sts", Namespace: "default"},
+			Name: "test-sts", Namespace: "default",
 			Spec: appsv1.StatefulSetSpec{
 				Replicas: testutils.Int32Ptr(2),
 			},
@@ -686,7 +679,7 @@ func TestGetReplicas(t *testing.T) {
 		t.Parallel()
 
 		deployment := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{Name: "test-deployment", Namespace: "default"},
+			Name: "test-deployment", Namespace: "default",
 			Spec: appsv1.DeploymentSpec{
 				Replicas: testutils.Int32Ptr(3),
 			},
@@ -700,7 +693,7 @@ func TestGetReplicas(t *testing.T) {
 		t.Parallel()
 
 		statefulSet := &appsv1.StatefulSet{
-			ObjectMeta: metav1.ObjectMeta{Name: "test-sts", Namespace: "default"},
+			Name: "test-sts", Namespace: "default",
 			Spec: appsv1.StatefulSetSpec{
 				Replicas: testutils.Int32Ptr(2),
 			},
@@ -714,7 +707,7 @@ func TestGetReplicas(t *testing.T) {
 		t.Parallel()
 
 		rs := &appsv1.ReplicaSet{
-			ObjectMeta: metav1.ObjectMeta{Name: "test-replicaset", Namespace: "default"},
+			Name: "test-replicaset", Namespace: "default",
 		}
 
 		replicas := getReplicas(rs)

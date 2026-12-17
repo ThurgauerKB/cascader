@@ -275,10 +275,8 @@ func TestPatchPodTemplateAnnotation(t *testing.T) {
 		ctx := t.Context()
 
 		dep := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "test-deploy",
-				Namespace: "default",
-			},
+			Name:      "test-deploy",
+			Namespace: "default",
 			Spec: appsv1.DeploymentSpec{
 				Template: corev1.PodTemplateSpec{
 					ObjectMeta: metav1.ObjectMeta{
@@ -311,10 +309,8 @@ func TestPatchPodTemplateAnnotation(t *testing.T) {
 
 		ctx := t.Context()
 		invalid := &corev1.Pod{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "pod1",
-				Namespace: "default",
-			},
+			Name:      "pod1",
+			Namespace: "default",
 		}
 
 		cl := fakeclient.New(scheme)
@@ -339,11 +335,9 @@ func TestPatchWorkloadAnnotation(t *testing.T) {
 		ctx := t.Context()
 
 		dep := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:        "test-deploy",
-				Namespace:   "default",
-				Annotations: map[string]string{},
-			},
+			Name:        "test-deploy",
+			Namespace:   "default",
+			Annotations: map[string]string{},
 			Spec: appsv1.DeploymentSpec{
 				Template: corev1.PodTemplateSpec{
 					Spec: corev1.PodSpec{
@@ -373,10 +367,8 @@ func TestPatchWorkloadAnnotation(t *testing.T) {
 
 		ctx := t.Context()
 		invalid := &corev1.Pod{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "pod1",
-				Namespace: "default",
-			},
+			Name:      "pod1",
+			Namespace: "default",
 		}
 
 		cl := fakeclient.New(scheme)
@@ -401,12 +393,10 @@ func TestDeleteWorkloadAnnotation(t *testing.T) {
 		ctx := t.Context()
 
 		dep := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "test-deploy",
-				Namespace: "default",
-				Annotations: map[string]string{
-					lastObservedRestartKey: now,
-				},
+			Name:      "test-deploy",
+			Namespace: "default",
+			Annotations: map[string]string{
+				lastObservedRestartKey: now,
 			},
 			Spec: appsv1.DeploymentSpec{
 				Template: corev1.PodTemplateSpec{
@@ -439,11 +429,9 @@ func TestDeleteWorkloadAnnotation(t *testing.T) {
 		ctx := t.Context()
 
 		dep := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:        "test-deploy",
-				Namespace:   "default",
-				Annotations: map[string]string{},
-			},
+			Name:        "test-deploy",
+			Namespace:   "default",
+			Annotations: map[string]string{},
 			Spec: appsv1.DeploymentSpec{
 				Template: corev1.PodTemplateSpec{
 					Spec: corev1.PodSpec{
@@ -475,13 +463,11 @@ func TestDeleteWorkloadAnnotation(t *testing.T) {
 		ctx := t.Context()
 
 		dep := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "test-deploy",
-				Namespace: "default",
-				Annotations: map[string]string{
-					lastObservedRestartKey: now,
-					"other-restartedAtKey": "keep-me",
-				},
+			Name:      "test-deploy",
+			Namespace: "default",
+			Annotations: map[string]string{
+				lastObservedRestartKey: now,
+				"other-restartedAtKey": "keep-me",
 			},
 			Spec: appsv1.DeploymentSpec{
 				Template: corev1.PodTemplateSpec{
@@ -517,12 +503,10 @@ func TestDeleteWorkloadAnnotation(t *testing.T) {
 		ctx := t.Context()
 
 		dep := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "test-deploy",
-				Namespace: "default",
-				Annotations: map[string]string{
-					lastObservedRestartKey: now,
-				},
+			Name:      "test-deploy",
+			Namespace: "default",
+			Annotations: map[string]string{
+				lastObservedRestartKey: now,
 			},
 			Spec: appsv1.DeploymentSpec{
 				Template: corev1.PodTemplateSpec{

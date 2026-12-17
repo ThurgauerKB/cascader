@@ -81,10 +81,8 @@ func TestDaemonSetTarget_Reload(t *testing.T) {
 
 	// Define a valid DaemonSet
 	daemonset := &appsv1.DaemonSet{
-		ObjectMeta: metav1.ObjectMeta{
-			Name:      "test-daemonset",
-			Namespace: "default",
-		},
+		Name:      "test-daemonset",
+		Namespace: "default",
 		Spec: appsv1.DaemonSetSpec{
 			Template: corev1.PodTemplateSpec{
 				ObjectMeta: metav1.ObjectMeta{

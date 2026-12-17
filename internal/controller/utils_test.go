@@ -22,7 +22,6 @@ import (
 	"github.com/thurgauerkb/cascader/internal/targets"
 
 	appsv1 "k8s.io/api/apps/v1"
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/thurgauerkb/cascader/test/fakeclient"
@@ -61,10 +60,8 @@ func TestHasAnnotation(t *testing.T) {
 		t.Parallel()
 
 		mockResource := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Annotations: map[string]string{
-					"example.com/annotation": "value",
-				},
+			Annotations: map[string]string{
+				"example.com/annotation": "value",
 			},
 		}
 
@@ -75,10 +72,8 @@ func TestHasAnnotation(t *testing.T) {
 		t.Parallel()
 
 		mockResource := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Annotations: map[string]string{
-					"example.com/other": "value",
-				},
+			Annotations: map[string]string{
+				"example.com/other": "value",
 			},
 		}
 
@@ -89,9 +84,7 @@ func TestHasAnnotation(t *testing.T) {
 		t.Parallel()
 
 		mockResource := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Annotations: nil,
-			},
+			Annotations: nil,
 		}
 
 		assert.False(t, hasAnnotation(mockResource, "example.com/annotation"))

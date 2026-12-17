@@ -79,10 +79,8 @@ func TestStatefulSetTarget_Reload(t *testing.T) {
 
 	// Define a valid StatefulSet
 	statefulset := &appsv1.StatefulSet{
-		ObjectMeta: metav1.ObjectMeta{
-			Name:      "test-statefulset",
-			Namespace: "default",
-		},
+		Name:      "test-statefulset",
+		Namespace: "default",
 		Spec: appsv1.StatefulSetSpec{
 			Template: corev1.PodTemplateSpec{
 				ObjectMeta: metav1.ObjectMeta{

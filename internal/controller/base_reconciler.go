@@ -237,7 +237,7 @@ func (b *BaseReconciler) extractTargets(ctx context.Context, source client.Objec
 		}
 
 		// Targets can be specified as a comma-separated list.
-		for _, ref := range strings.Split(val, ",") {
+		for ref := range strings.SplitSeq(val, ",") {
 			ref = strings.TrimSpace(ref)
 			if ref == "" {
 				continue

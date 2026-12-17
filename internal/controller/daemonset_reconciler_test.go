@@ -28,9 +28,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/thurgauerkb/cascader/test/fakeclient"
 	appsv1 "k8s.io/api/apps/v1"
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime"
-	"k8s.io/apimachinery/pkg/types"
 	ctrl "sigs.k8s.io/controller-runtime"
 	"sigs.k8s.io/controller-runtime/pkg/manager"
 )
@@ -45,12 +43,10 @@ func TestDaemonSetReconciler_SetupWithManager(t *testing.T) {
 	metricsReg := internalmetrics.NewRegistry(promReg)
 
 	reconciler := &DaemonSetReconciler{
-		BaseReconciler: BaseReconciler{
-			KubeClient: fakeclient.New(mgr.GetScheme()),
-			Metrics:    metricsReg,
-			AnnotationKindMap: kinds.AnnotationKindMap{
-				"cascader.tkb.ch/daemonset": kinds.DaemonSetKind,
-			},
+		KubeClient: fakeclient.New(mgr.GetScheme()),
+		Metrics:    metricsReg,
+		AnnotationKindMap: kinds.AnnotationKindMap{
+			"cascader.tkb.ch/daemonset": kinds.DaemonSetKind,
 		},
 	}
 
@@ -73,16 +69,13 @@ func TestDaemonSetReconciler_Reconcile(t *testing.T) {
 		metricsReg := internalmetrics.NewRegistry(promReg)
 
 		reconciler := &DaemonSetReconciler{
-			BaseReconciler: BaseReconciler{
-				KubeClient: fakeClient,
-				Metrics:    metricsReg,
-			},
+			KubeClient: fakeClient,
+			Metrics:    metricsReg,
 		}
 
-		req := ctrl.Request{NamespacedName: types.NamespacedName{
+		req := ctrl.Request{
 			Namespace: "test-namespace",
-			Name:      "nonexistent-daemonset",
-		}}
+			Name:      "nonexistent-daemonset"}
 
 		result, err := reconciler.Reconcile(t.Context(), req)
 		assert.NoError(t, err, "Expected no error when DaemonSet is not found")
@@ -102,16 +95,13 @@ func TestDaemonSetReconciler_Reconcile(t *testing.T) {
 		metricsReg := internalmetrics.NewRegistry(promReg)
 
 		reconciler := &DaemonSetReconciler{
-			BaseReconciler: BaseReconciler{
-				KubeClient: fakeClient,
-				Metrics:    metricsReg,
-			},
+			KubeClient: fakeClient,
+			Metrics:    metricsReg,
 		}
 
-		req := ctrl.Request{NamespacedName: types.NamespacedName{
+		req := ctrl.Request{
 			Namespace: "test-namespace",
-			Name:      "error-daemonset",
-		}}
+			Name:      "error-daemonset"}
 
 		result, err := reconciler.Reconcile(t.Context(), req)
 		assert.Error(t, err, "Expected error when Get fails")
@@ -124,14 +114,10 @@ func TestDaemonSetReconciler_Reconcile(t *testing.T) {
 
 		// Fake DaemonSet object with TypeMeta set
 		daemonset := &appsv1.DaemonSet{
-			TypeMeta: metav1.TypeMeta{
-				Kind:       "DaemonSet",
-				APIVersion: "apps/v1",
-			},
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "test-daemonset",
-				Namespace: "test-namespace",
-			},
+			Kind:       "DaemonSet",
+			APIVersion: "apps/v1",
+			Name:       "test-daemonset",
+			Namespace:  "test-namespace",
 		}
 
 		fakeClient := fakeclient.New(scheme, daemonset)
@@ -140,17 +126,14 @@ func TestDaemonSetReconciler_Reconcile(t *testing.T) {
 		metricsReg := internalmetrics.NewRegistry(promReg)
 
 		reconciler := &DaemonSetReconciler{
-			BaseReconciler: BaseReconciler{
-				Logger:     &logr.Logger{},
-				KubeClient: fakeClient,
-				Metrics:    metricsReg,
-			},
+			Logger:     &logr.Logger{},
+			KubeClient: fakeClient,
+			Metrics:    metricsReg,
 		}
 
-		req := ctrl.Request{NamespacedName: types.NamespacedName{
+		req := ctrl.Request{
 			Namespace: "test-namespace",
-			Name:      "test-daemonset",
-		}}
+			Name:      "test-daemonset"}
 
 		result, err := reconciler.Reconcile(t.Context(), req)
 		assert.NoError(t, err, "Expected no error on successful reconciliation")

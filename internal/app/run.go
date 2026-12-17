@@ -156,16 +156,14 @@ func Run(ctx context.Context, version string, args []string, stdOut, stdErr io.W
 
 	// Setup Deployment controller
 	if err := (&controller.DeploymentReconciler{
-		BaseReconciler: controller.BaseReconciler{
-			Logger:                        &reconcilerLog,
-			KubeClient:                    mgr.GetClient(),
-			Recorder:                      mgr.GetEventRecorder("deployment-controller"),
-			Metrics:                       metricsReg,
-			AnnotationKindMap:             annotationKindMap,
-			LastObservedRestartAnnotation: flags.LastObservedRestartAnnotation,
-			RequeueAfterAnnotation:        flags.RequeueAfterAnnotation,
-			RequeueAfterDefault:           flags.RequeueAfterDefault,
-		},
+		Logger:                        &reconcilerLog,
+		KubeClient:                    mgr.GetClient(),
+		Recorder:                      mgr.GetEventRecorder("deployment-controller"),
+		Metrics:                       metricsReg,
+		AnnotationKindMap:             annotationKindMap,
+		LastObservedRestartAnnotation: flags.LastObservedRestartAnnotation,
+		RequeueAfterAnnotation:        flags.RequeueAfterAnnotation,
+		RequeueAfterDefault:           flags.RequeueAfterDefault,
 	}).SetupWithManager(mgr); err != nil {
 		setupLog.Error(err, "unable to create Deployment controller")
 		return err
@@ -173,16 +171,14 @@ func Run(ctx context.Context, version string, args []string, stdOut, stdErr io.W
 
 	// Setup StatefulSet controller
 	if err := (&controller.StatefulSetReconciler{
-		BaseReconciler: controller.BaseReconciler{
-			Logger:                        &reconcilerLog,
-			KubeClient:                    mgr.GetClient(),
-			Recorder:                      mgr.GetEventRecorder("statefulset-controller"),
-			Metrics:                       metricsReg,
-			AnnotationKindMap:             annotationKindMap,
-			LastObservedRestartAnnotation: flags.LastObservedRestartAnnotation,
-			RequeueAfterAnnotation:        flags.RequeueAfterAnnotation,
-			RequeueAfterDefault:           flags.RequeueAfterDefault,
-		},
+		Logger:                        &reconcilerLog,
+		KubeClient:                    mgr.GetClient(),
+		Recorder:                      mgr.GetEventRecorder("statefulset-controller"),
+		Metrics:                       metricsReg,
+		AnnotationKindMap:             annotationKindMap,
+		LastObservedRestartAnnotation: flags.LastObservedRestartAnnotation,
+		RequeueAfterAnnotation:        flags.RequeueAfterAnnotation,
+		RequeueAfterDefault:           flags.RequeueAfterDefault,
 	}).SetupWithManager(mgr); err != nil {
 		setupLog.Error(err, "unable to create StatefulSet controller")
 		return err
@@ -190,16 +186,14 @@ func Run(ctx context.Context, version string, args []string, stdOut, stdErr io.W
 
 	// Setup DaemonSet controller
 	if err := (&controller.DaemonSetReconciler{
-		BaseReconciler: controller.BaseReconciler{
-			Logger:                        &reconcilerLog,
-			KubeClient:                    mgr.GetClient(),
-			Recorder:                      mgr.GetEventRecorder("daemonset-controller"),
-			Metrics:                       metricsReg,
-			AnnotationKindMap:             annotationKindMap,
-			LastObservedRestartAnnotation: flags.LastObservedRestartAnnotation,
-			RequeueAfterAnnotation:        flags.RequeueAfterAnnotation,
-			RequeueAfterDefault:           flags.RequeueAfterDefault,
-		},
+		Logger:                        &reconcilerLog,
+		KubeClient:                    mgr.GetClient(),
+		Recorder:                      mgr.GetEventRecorder("daemonset-controller"),
+		Metrics:                       metricsReg,
+		AnnotationKindMap:             annotationKindMap,
+		LastObservedRestartAnnotation: flags.LastObservedRestartAnnotation,
+		RequeueAfterAnnotation:        flags.RequeueAfterAnnotation,
+		RequeueAfterDefault:           flags.RequeueAfterDefault,
 	}).SetupWithManager(mgr); err != nil {
 		setupLog.Error(err, "unable to create DaemonSet controller")
 		return err

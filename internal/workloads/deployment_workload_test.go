@@ -24,7 +24,6 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	appsv1 "k8s.io/api/apps/v1"
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 )
 
@@ -35,10 +34,8 @@ func TestDeploymentWorkload_Methods(t *testing.T) {
 		t.Parallel()
 
 		dep := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "test-deployment",
-				Namespace: "default",
-			},
+			Name:      "test-deployment",
+			Namespace: "default",
 		}
 		dep.GetObjectKind().SetGroupVersionKind(schema.GroupVersionKind{
 			Group:   "apps",
@@ -54,10 +51,8 @@ func TestDeploymentWorkload_Methods(t *testing.T) {
 		t.Parallel()
 
 		dep := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "test-deployment",
-				Namespace: "default",
-			},
+			Name:      "test-deployment",
+			Namespace: "default",
 		}
 		dep.GetObjectKind().SetGroupVersionKind(schema.GroupVersionKind{
 			Group:   "apps",
@@ -73,10 +68,8 @@ func TestDeploymentWorkload_Methods(t *testing.T) {
 		t.Parallel()
 
 		dep := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "test-deployment",
-				Namespace: "default",
-			},
+			Name:      "test-deployment",
+			Namespace: "default",
 		}
 		dep.GetObjectKind().SetGroupVersionKind(schema.GroupVersionKind{
 			Group:   "apps",
@@ -92,10 +85,8 @@ func TestDeploymentWorkload_Methods(t *testing.T) {
 		t.Parallel()
 
 		ds := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "test-deployment",
-				Namespace: "default",
-			},
+			Name:      "test-deployment",
+			Namespace: "default",
 		}
 		ds.GetObjectKind().SetGroupVersionKind(schema.GroupVersionKind{
 			Group:   "apps",
@@ -149,9 +140,7 @@ func TestDeploymentWorkload_IsStable(t *testing.T) {
 			Spec: appsv1.DeploymentSpec{
 				Replicas: testutils.Int32Ptr(4),
 			},
-			ObjectMeta: metav1.ObjectMeta{
-				Generation: 2,
-			},
+			Generation: 2,
 		}
 
 		workload := DeploymentWorkload{Deployment: deployment}

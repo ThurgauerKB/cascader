@@ -26,7 +26,6 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/thurgauerkb/cascader/test/fakeclient"
 	appsv1 "k8s.io/api/apps/v1"
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime"
 )
 
@@ -40,19 +39,15 @@ func TestCheckCycle(t *testing.T) {
 		t.Parallel()
 
 		depA := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "backend-service",
-				Namespace: "no-cycle",
-				Annotations: map[string]string{
-					"cascader.tkb.ch/deployment": "no-cycle/service-a",
-				},
+			Name:      "backend-service",
+			Namespace: "no-cycle",
+			Annotations: map[string]string{
+				"cascader.tkb.ch/deployment": "no-cycle/service-a",
 			},
 		}
 		depB := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "service-a",
-				Namespace: "no-cycle",
-			},
+			Name:      "service-a",
+			Namespace: "no-cycle",
 		}
 
 		fakeClient := fakeclient.New(scheme, depA, depB)
@@ -79,12 +74,10 @@ func TestCheckCycle(t *testing.T) {
 		t.Parallel()
 
 		dep := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "backend",
-				Namespace: "direct-cycle",
-				Annotations: map[string]string{
-					"cascader.tkb.ch/deployment": "direct-cycle/backend",
-				},
+			Name:      "backend",
+			Namespace: "direct-cycle",
+			Annotations: map[string]string{
+				"cascader.tkb.ch/deployment": "direct-cycle/backend",
 			},
 		}
 
@@ -111,21 +104,17 @@ func TestCheckCycle(t *testing.T) {
 		t.Parallel()
 
 		depA := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "first",
-				Namespace: "indirect-cycle",
-				Annotations: map[string]string{
-					"cascader.tkb.ch/deployment": "indirect-cycle/second",
-				},
+			Name:      "first",
+			Namespace: "indirect-cycle",
+			Annotations: map[string]string{
+				"cascader.tkb.ch/deployment": "indirect-cycle/second",
 			},
 		}
 		depB := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "second",
-				Namespace: "indirect-cycle",
-				Annotations: map[string]string{
-					"cascader.tkb.ch/deployment": "indirect-cycle/first",
-				},
+			Name:      "second",
+			Namespace: "indirect-cycle",
+			Annotations: map[string]string{
+				"cascader.tkb.ch/deployment": "indirect-cycle/first",
 			},
 		}
 
@@ -152,22 +141,18 @@ func TestCheckCycle(t *testing.T) {
 		t.Parallel()
 
 		depA := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "first",
-				Namespace: "error-fetching",
-				Annotations: map[string]string{
-					"cascader.tkb.ch/deployment": "second",
-				},
+			Name:      "first",
+			Namespace: "error-fetching",
+			Annotations: map[string]string{
+				"cascader.tkb.ch/deployment": "second",
 			},
 		}
 
 		depB := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "second",
-				Namespace: "error-fetching",
-				Annotations: map[string]string{
-					"cascader.tkb.ch/deployment": "non-existing",
-				},
+			Name:      "second",
+			Namespace: "error-fetching",
+			Annotations: map[string]string{
+				"cascader.tkb.ch/deployment": "non-existing",
 			},
 		}
 
@@ -194,22 +179,18 @@ func TestCheckCycle(t *testing.T) {
 		t.Parallel()
 
 		depA := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "first",
-				Namespace: "error-extracting",
-				Annotations: map[string]string{
-					"cascader.tkb.ch/deployment": "second",
-				},
+			Name:      "first",
+			Namespace: "error-extracting",
+			Annotations: map[string]string{
+				"cascader.tkb.ch/deployment": "second",
 			},
 		}
 
 		depB := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "second",
-				Namespace: "error-extracting",
-				Annotations: map[string]string{
-					"cascader.tkb.ch/deployment": "invalid/target/annotation",
-				},
+			Name:      "second",
+			Namespace: "error-extracting",
+			Annotations: map[string]string{
+				"cascader.tkb.ch/deployment": "invalid/target/annotation",
 			},
 		}
 
@@ -283,22 +264,18 @@ func TestDetectCycle(t *testing.T) {
 		ctx := t.Context()
 
 		depA := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "test-dep",
-				Namespace: "test-ns",
-				Annotations: map[string]string{
-					"cascader.tkb.ch/deployment": "test-ns/dep-dep",
-				},
+			Name:      "test-dep",
+			Namespace: "test-ns",
+			Annotations: map[string]string{
+				"cascader.tkb.ch/deployment": "test-ns/dep-dep",
 			},
 		}
 
 		depB := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "dep-dep",
-				Namespace: "test-ns",
-				Annotations: map[string]string{
-					"cascader.tkb.ch/deployment": "test-ns/test-dep",
-				},
+			Name:      "dep-dep",
+			Namespace: "test-ns",
+			Annotations: map[string]string{
+				"cascader.tkb.ch/deployment": "test-ns/test-dep",
 			},
 		}
 
@@ -337,22 +314,18 @@ func TestDetectCycle(t *testing.T) {
 		ctx := t.Context()
 
 		depA := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "test-dep",
-				Namespace: "test-ns",
-				Annotations: map[string]string{
-					"cascader.tkb.ch/deployment": "test-ns/dep-dep",
-				},
+			Name:      "test-dep",
+			Namespace: "test-ns",
+			Annotations: map[string]string{
+				"cascader.tkb.ch/deployment": "test-ns/dep-dep",
 			},
 		}
 
 		depB := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "dep-dep",
-				Namespace: "test-ns",
-				Annotations: map[string]string{
-					"cascader.tkb.ch/deployment": "",
-				},
+			Name:      "dep-dep",
+			Namespace: "test-ns",
+			Annotations: map[string]string{
+				"cascader.tkb.ch/deployment": "",
 			},
 		}
 
@@ -385,22 +358,18 @@ func TestDetectCycle(t *testing.T) {
 		ctx := t.Context()
 
 		depA := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "test-dep",
-				Namespace: "test-ns",
-				Annotations: map[string]string{
-					"cascader.tkb.ch/deployment": "test-ns/dep-dep",
-				},
+			Name:      "test-dep",
+			Namespace: "test-ns",
+			Annotations: map[string]string{
+				"cascader.tkb.ch/deployment": "test-ns/dep-dep",
 			},
 		}
 
 		depB := &appsv1.Deployment{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "dep-dep",
-				Namespace: "test-ns",
-				Annotations: map[string]string{
-					"cascader.tkb.ch/deployment": "not-existing",
-				},
+			Name:      "dep-dep",
+			Namespace: "test-ns",
+			Annotations: map[string]string{
+				"cascader.tkb.ch/deployment": "not-existing",
 			},
 		}
 

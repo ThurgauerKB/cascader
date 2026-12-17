@@ -23,7 +23,6 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	appsv1 "k8s.io/api/apps/v1"
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime/schema"
 )
 
@@ -34,10 +33,8 @@ func TestDaemonSetWorkload_Methods(t *testing.T) {
 		t.Parallel()
 
 		ds := &appsv1.DaemonSet{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "test-daemonset",
-				Namespace: "default",
-			},
+			Name:      "test-daemonset",
+			Namespace: "default",
 		}
 		ds.GetObjectKind().SetGroupVersionKind(schema.GroupVersionKind{
 			Group:   "apps",
@@ -53,10 +50,8 @@ func TestDaemonSetWorkload_Methods(t *testing.T) {
 		t.Parallel()
 
 		ds := &appsv1.DaemonSet{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "test-daemonset",
-				Namespace: "default",
-			},
+			Name:      "test-daemonset",
+			Namespace: "default",
 		}
 		ds.GetObjectKind().SetGroupVersionKind(schema.GroupVersionKind{
 			Group:   "apps",
@@ -72,10 +67,8 @@ func TestDaemonSetWorkload_Methods(t *testing.T) {
 		t.Parallel()
 
 		ds := &appsv1.DaemonSet{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "test-daemonset",
-				Namespace: "default",
-			},
+			Name:      "test-daemonset",
+			Namespace: "default",
 		}
 		ds.GetObjectKind().SetGroupVersionKind(schema.GroupVersionKind{
 			Group:   "apps",
@@ -91,10 +84,8 @@ func TestDaemonSetWorkload_Methods(t *testing.T) {
 		t.Parallel()
 
 		ds := &appsv1.DaemonSet{
-			ObjectMeta: metav1.ObjectMeta{
-				Name:      "test-daemonset",
-				Namespace: "default",
-			},
+			Name:      "test-daemonset",
+			Namespace: "default",
 		}
 		ds.GetObjectKind().SetGroupVersionKind(schema.GroupVersionKind{
 			Group:   "apps",
@@ -145,9 +136,7 @@ func TestDaemonSetWorkload_IsStable(t *testing.T) {
 				DesiredNumberScheduled: 4,
 				ObservedGeneration:     1,
 			},
-			ObjectMeta: metav1.ObjectMeta{
-				Generation: 2,
-			},
+			Generation: 2,
 		}
 
 		workload := DaemonSetWorkload{DaemonSet: daemonset}
