@@ -8,6 +8,11 @@ on:
     branches:
       - main
     paths:
+      - "Makefile"
+      - ".github/workflows/tests.yml"
+      - ".github/workflows/release.yml"
+      - ".goreleaser.yaml"
+      - "test/**"
       - "cmd/**"
       - "internal/**"
       - go.mod
@@ -64,3 +69,21 @@ jobs:
       - name: Run E2E Tests
         run: |
           make e2e
+
+  release-config:
+    name: Check GoReleaser configuration
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - name: Read the release workflow's GoReleaser version
+        id: goreleaser
+        run: |
+          version=$(yq -er '[.jobs[].steps[]? | select(.uses == "goreleaser/goreleaser-action@*") | .with.version] | unique | select(length == 1) | .[0]' .github/workflows/release.yml)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - uses: goreleaser/goreleaser-action@v7
+        with:
+          version: ${{ steps.goreleaser.outputs.version }}
+          install-only: true
+      - run: goreleaser check
